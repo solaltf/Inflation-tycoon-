@@ -2,7 +2,7 @@
 
 Jeu de simulation macroéconomique 3D isométrique pour réviser l'ESH (CPGE ECG 2) sur **l'inflation, la déflation et la courbe de Phillips**. Tu diriges la politique économique d'un pays à huit époques (de Rome en 301 à la zone euro en 2023) ; chaque victoire (*rebirth*) change la carte, l'époque et la règle du jeu.
 
-> **État du projet : étape 1 sur 5.** Les synthèses du cours, les specs et la configuration de publication sont prêtes. Le moteur, l'interface et la 3D arrivent aux étapes suivantes. **Le jeu ne sera publiable qu'une fois l'interface écrite (étape 3)** : d'ici là, la publication automatique échouera, c'est normal.
+> **État du projet : étape 3 sur 5.** Les synthèses du cours, le moteur économique et l'interface complète (HUD, courbe de Phillips SVG, quiz, rebirth, écrans d'échec, responsive téléphone/tablette) sont prêts : **le jeu est jouable et publiable**. La scène 3D isométrique (Three.js) remplacera la vue SVG provisoire à l'étape 4.
 
 ## Jouer sur ton téléphone ou ta tablette — 4 étapes
 

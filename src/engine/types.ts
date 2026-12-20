@@ -28,6 +28,8 @@ export interface LeverDef {
   min: number;
   max: number;
   initial: number;
+  /** Déclencher ce levier provoque une défaite immédiate (ex. dévaluation dans le SME) : l'UI demande confirmation. */
+  fatal?: boolean;
   /** Levier présent mais verrouillé (ex. dévaluation externe dans le SME) : le moteur lève une erreur. */
   locked?: boolean;
   lockedReason?: string;
@@ -173,7 +175,45 @@ export interface PhillipsView {
   nairu: number;
   /** NAWRU (Royaume-Uni uniquement), sinon null. */
   nawru: number | null;
-  geerolf: { regime: 'fixe' | 'flexible'; kappaT: number; aggregateSlope: number } | null;
+  geerolf: GeerolfView | null;
+}
+
+/** Décomposition de Geerolf (2021) : courbe agrégée, non-échangeables (Phillips vérifiée), échangeables (aplatie). */
+export interface GeerolfView {
+  regime: 'fixe' | 'flexible';
+  kappaT: number;
+  aggregateSlope: number;
+  slopeNonTradables: number;
+  slopeTradables: number;
+  curves: { aggregate: PhillipsPoint[]; nonTradables: PhillipsPoint[]; tradables: PhillipsPoint[] };
+}
+
+/** Une condition de victoire du niveau (lecture seule, pour la barre d'objectif de l'interface). */
+export interface ObjectiveCheck {
+  id: string;
+  /** Libellé court (≤ 3 mots). */
+  label: string;
+  ok: boolean;
+  /** Valeur courante et cible, dans l'unité de `unit` (pct : fraction ; pb : points de base ; idx/pt : nombre brut). */
+  value: number;
+  target: number;
+  unit: 'pct' | 'idx' | 'pt' | 'pb' | 'mds' | 'flag';
+  /** Borne haute pour `dir: 'band'` (value ∈ [target ; target2]). */
+  target2?: number;
+  /** min : value ≥ target ; max : value ≤ target ; band : entre target et target2 ; flag : booléen. */
+  dir: 'min' | 'max' | 'band' | 'flag';
+  /** Avancement [0 ; 1] vers la cible depuis la valeur de départ. */
+  progress: number;
+}
+
+export interface ObjectiveView {
+  /** Titre court (≤ 4 mots). */
+  title: string;
+  checks: ObjectiveCheck[];
+  /** Mois consécutifs requis (null si la victoire est immédiate) ; `have` ≤ `need`. */
+  hold: { have: number; need: number } | null;
+  /** Avancement global [0 ; 1] (1 = victoire imminente). */
+  progress: number;
 }
 
 export type OutcomeStatus = 'playing' | 'victory' | 'defeat';

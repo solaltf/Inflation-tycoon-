@@ -1,7 +1,9 @@
 // Briques communes aux niveaux : séries consécutives (streaks), alertes génériques, vue de Phillips standard.
 
+import { aggregateSlope } from '../core';
+import { GLOBAL } from '../params/global';
 import { sampleShortRun } from '../signals';
-import type { GameState, PhillipsMode, PhillipsView } from '../types';
+import type { GameState, GeerolfView, PhillipsMode, PhillipsView } from '../types';
 import type { AlertCandidate } from './types';
 import { clamp } from '../math';
 
@@ -75,4 +77,30 @@ export function standardPhillipsView(
 export function pricesFree(s: GameState, maxBacklog = 0.005): boolean {
   const frozen = (s.levers['priceFreeze'] ?? 0) === 1 || s.cards.active.some((c) => c.id === 'C2' || c.id === 'C11');
   return !frozen && s.freezeBacklog < maxBacklog;
+}
+
+/**
+ * Décomposition de Geerolf (2021 ✅) : non-échangeables = Phillips vérifiée (pente α) ; échangeables = aplatie par
+ * le marché mondial, pente α·(1 − κ_T) ; courbe agrégée = pente α·(ω_N + ω_T·(1 − κ_T)).
+ */
+export function geerolfView(s: GameState, alpha: number, flexible: boolean): GeerolfView {
+  const m = s.macro;
+  const kappaT = flexible ? GLOBAL.kappaTFlex : GLOBAL.kappaTFixed;
+  const slopeAgg = aggregateSlope(alpha, GLOBAL.omegaT, kappaT);
+  const slopeN = alpha;
+  const slopeT = alpha * (1 - kappaT);
+  const lo = Math.max(0, m.uStar - 0.04);
+  const hi = m.uStar + 0.06;
+  return {
+    regime: flexible ? 'flexible' : 'fixe',
+    kappaT,
+    aggregateSlope: slopeAgg,
+    slopeNonTradables: slopeN,
+    slopeTradables: slopeT,
+    curves: {
+      aggregate: sampleShortRun(m.piE, slopeAgg, m.uStar, m.s, lo, hi),
+      nonTradables: sampleShortRun(m.piE, slopeN, m.uStar, m.s, lo, hi),
+      tradables: sampleShortRun(m.piE, slopeT, m.uStar, m.s, lo, hi),
+    },
+  };
 }

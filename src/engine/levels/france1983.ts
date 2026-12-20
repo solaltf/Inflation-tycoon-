@@ -20,7 +20,7 @@ import {
 import { clamp, clamp01, toMonthly } from '../math';
 import { GLOBAL, lambdaMonthly } from '../params/global';
 import { FRANCE1983 as P } from '../params/france1983';
-import { genericAlerts, leanAgainstInflation, pricesFree, standardPhillipsView, streak } from './common';
+import { geerolfView, genericAlerts, leanAgainstInflation, pricesFree, standardPhillipsView, streak } from './common';
 import type { LevelContext, LevelDef } from './types';
 
 function gapStar(ctx: LevelContext, levers: Record<string, number>, privDebt: number): number {
@@ -54,7 +54,7 @@ export const france1983Level: LevelDef = {
     { id: 'wageIndexation', group: 'travail', badge: 'Mauroy · désindex.', kind: 'range', min: P.deindexMin, max: 1, initial: P.iota0 },
     { id: 'competition', group: 'structurel', badge: 'Mauroy · concurrence', kind: 'range', min: 0, max: 1, initial: 0 },
     { id: 'geerolfView', group: 'structurel', badge: 'Geerolf · taux réel', kind: 'toggle', min: 0, max: 1, initial: 0 },
-    { id: 'devaluation', group: 'monetaire', badge: 'Dévaluation · externe', kind: 'oneshot', min: 0, max: 1, initial: 0 },
+    { id: 'devaluation', group: 'monetaire', badge: 'Dévaluation · externe', kind: 'oneshot', min: 0, max: 1, initial: 0, fatal: true },
     { id: 'priceFreeze', group: 'structurel', badge: 'Blocage · prix', kind: 'toggle', min: 0, max: 1, initial: 0 },
   ],
   init: () => ({
@@ -184,10 +184,6 @@ export const france1983Level: LevelDef = {
     const kT = flexible ? GLOBAL.kappaTFlex : GLOBAL.kappaTFixed;
     const slope = aggregateSlope(P.alpha, GLOBAL.omegaT, kT);
     const lucas = s.difficulty !== 'normal';
-    return standardPhillipsView(s, slope, lucas ? 'lucas' : flexible ? 'geerolf-flexible' : 'geerolf-fixe', {
-      regime: flexible ? 'flexible' : 'fixe',
-      kappaT: kT,
-      aggregateSlope: slope,
-    });
+    return standardPhillipsView(s, slope, lucas ? 'lucas' : flexible ? 'geerolf-flexible' : 'geerolf-fixe', geerolfView(s, P.alpha, flexible));
   },
 };

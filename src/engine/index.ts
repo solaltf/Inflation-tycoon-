@@ -9,5 +9,7 @@ export { advance, applyAction, step } from './step';
 export { getLevel, LEVEL_ORDER } from './levels/index';
 export type { LevelDef } from './levels/types';
 export { CARDS, isCardActive } from './cards';
+export { objectiveOf } from './objective';
+export { addMonths } from './math';
 export type { CardDef } from './cards';
 export { GLOBAL, VOLCKER_SACRIFICE } from './params/global';

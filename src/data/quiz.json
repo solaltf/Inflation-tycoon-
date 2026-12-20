@@ -1,0 +1,181 @@
+{
+  "_comment": "Jeu de démarrage (étape 3) : 16 questions, 2 par niveau, strictement issues de docs/cours-inflation.md et docs/cours-phillips.md. Banque complète (60-80) à l'étape 5.",
+  "questions": [
+    {
+      "id": "rome-1",
+      "level": "rome",
+      "topics": ["penurie", "penurie_legere"],
+      "q": "Bloquer les prix « quel que soit le marché » : verdict ?",
+      "choices": ["La solution durable", "Une fausse bonne idée", "Neutre pour la production"],
+      "answer": 1,
+      "feedback": "Vranceanu & Guyot (2021) : fausse bonne idée, pénuries et production freinée. Dioclétien l'avait tenté en 301.",
+      "source": "cours",
+      "ref": "cours-inflation §4.5 ; §2.1 [D §1.1.1.1]"
+    },
+    {
+      "id": "rome-2",
+      "level": "rome",
+      "topics": ["defiance"],
+      "q": "Que fait Constantin (306-337) pour rétablir la confiance ?",
+      "choices": ["Nouvelles espèces or et argent", "Un second édit du maximum", "Plus de cuivre dans les pièces"],
+      "answer": 0,
+      "feedback": "Constantin (306-337) : réforme monétaire, espèces or et argent. La « mauvaise monnaie » était en cuivre, étain, plomb.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.1.1]"
+    },
+    {
+      "id": "germany-1",
+      "level": "germany",
+      "topics": ["pop_basse", "pop_faible"],
+      "q": "Quelle part des revenus de l'État absorbent les réparations ?",
+      "choices": ["20 %", "50 %", "80 %"],
+      "answer": 2,
+      "feedback": "Bresciani-Turroni (1937) : les réparations représentent 80 % des revenus de l'État allemand.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.3]"
+    },
+    {
+      "id": "germany-2",
+      "level": "germany",
+      "topics": ["inflation", "hyperinflation"],
+      "q": "Qu'est-ce qui stoppe la hausse des prix début 1924 ?",
+      "choices": ["Un édit du maximum", "Dawes + Rentenmark gagé", "Une hausse des salaires"],
+      "answer": 1,
+      "feedback": "Plans Dawes et Rentenmark « gagé fictivement » : les prix baissent début 1924 ; Reichsmark-or en août 1924.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.3]"
+    },
+    {
+      "id": "france1945-1",
+      "level": "france1945",
+      "topics": ["inflation"],
+      "q": "Y = 6 000, G = 2 750, T = 1 400, S = 700. Écart D − O ?",
+      "choices": ["650", "3 250", "1 400"],
+      "answer": 0,
+      "feedback": "Keynes (1936) : O = 3 250, D = 3 900, D − O = 650 ⇒ Δp = 650 / 3 250 = +20 % si tout passe par les prix.",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.1.2]"
+    },
+    {
+      "id": "france1945-2",
+      "level": "france1945",
+      "topics": ["pop_basse", "pop_faible"],
+      "q": "Part de l'écart expliquée par le canal salaire-consommation ?",
+      "choices": ["Environ un dixième", "Pratiquement la moitié", "La totalité"],
+      "answer": 1,
+      "feedback": "Marczewski (1977) : les rémunérations précèdent la production et se changent aussitôt en consommation.",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.1.2]"
+    },
+    {
+      "id": "uk-1",
+      "level": "uk",
+      "topics": ["chomage"],
+      "q": "Que relie la courbe de Phillips originale (1958) ?",
+      "choices": ["Chômage et croissance du PIB", "Inflation et masse monétaire", "Chômage et salaires nominaux"],
+      "answer": 2,
+      "feedback": "Phillips (1958), R.-U. 1861-1957 : plus le chômage est élevé, plus les salaires nominaux progressent lentement.",
+      "source": "cours",
+      "ref": "cours-phillips §1.1"
+    },
+    {
+      "id": "uk-2",
+      "level": "uk",
+      "topics": ["spirale", "inflation"],
+      "q": "Salaires + 2,6 % = productivité (chômage 3,5 %) : et l'inflation ?",
+      "choices": ["Elle s'emballe", "Pas d'inflation : coûts inchangés", "Elle devient négative"],
+      "answer": 1,
+      "feedback": "Samuelson & Solow, Lipsey (1960) : salaires = productivité ⇒ coûts inchangés ; au-delà, l'inflation accélère.",
+      "source": "cours",
+      "ref": "cours-phillips §1.2"
+    },
+    {
+      "id": "us-1",
+      "level": "us",
+      "topics": ["inflation"],
+      "q": "Quel est le but de Volcker (Fed, 1979) en relevant les taux ?",
+      "choices": ["Agir sur les anticipations", "Financer le déficit", "Faire baisser le dollar"],
+      "answer": 0,
+      "feedback": "Volcker (Fed, 1979) : l'inflation est monétaire ; but : agir sur les anticipations par le canal du taux d'intérêt.",
+      "source": "cours",
+      "ref": "cours-inflation §4.3 [D §3.1.3.3]"
+    },
+    {
+      "id": "us-2",
+      "level": "us",
+      "topics": ["chomage", "pop_basse", "pop_faible"],
+      "q": "Ratio de sacrifice de Volcker, en production ?",
+      "choices": ["0,71", "1,14", "11"],
+      "answer": 1,
+      "feedback": "d'Arvisenet (2014) : 12,5 / 11 = 1,14 en production ; 7,8 / 11 = 0,71 en chômage.",
+      "source": "cours",
+      "ref": "cours-inflation §4.3 [D §3.1.3.3]"
+    },
+    {
+      "id": "france1983-1",
+      "level": "france1983",
+      "topics": ["solde", "chomage"],
+      "q": "Dans le SME, comment gagner en compétitivité-prix ?",
+      "choices": ["Dévaluation externe", "Hausse de la masse monétaire", "Dévaluation interne"],
+      "answer": 2,
+      "feedback": "Mauroy (1983) : SME ⇒ pas de dévaluation externe ⇒ dévaluation interne (désindexation, rigueur).",
+      "source": "cours",
+      "ref": "cours-inflation §4.3 [D §3.1.3.3]"
+    },
+    {
+      "id": "france1983-2",
+      "level": "france1983",
+      "topics": ["boomerang"],
+      "q": "Effet boomerang de la désinflation compétitive ?",
+      "choices": ["Les salaires réels explosent", "La dette des entreprises pèse plus lourd", "Le solde commercial s'améliore aussitôt"],
+      "answer": 1,
+      "feedback": "Mauroy (1983) : poids de la dette des entreprises en hausse ; le solde commercial ne s'améliore qu'à partir de 1991.",
+      "source": "cours",
+      "ref": "cours-inflation §4.3 [D §3.1.3.3]"
+    },
+    {
+      "id": "japan-1",
+      "level": "japan",
+      "topics": ["deflation"],
+      "q": "Prix en baisse, demande faible, récession : Good, Bad ou Ugly ?",
+      "choices": ["Good", "Bad", "Ugly"],
+      "answer": 1,
+      "feedback": "Bordo & Filardo (2005) : Good = choc d'offre positif ; Bad = demande faible + récession ; Ugly = dépression.",
+      "source": "cours",
+      "ref": "cours-inflation §4.4"
+    },
+    {
+      "id": "japan-2",
+      "level": "japan",
+      "topics": ["trappe"],
+      "q": "En trappe à liquidité, que font les agents de leur monnaie ?",
+      "choices": ["Ils la dépensent", "Ils la prêtent", "Ils la thésaurisent"],
+      "answer": 2,
+      "feedback": "Keynes (1936) : sous un certain taux, préférence absolue pour la liquidité ⇒ la monnaie est thésaurisée.",
+      "source": "cours",
+      "ref": "cours-inflation §4.4 [D §3.2.3.1]"
+    },
+    {
+      "id": "eurozone-1",
+      "level": "eurozone",
+      "topics": ["spread"],
+      "q": "Dilemme de la BCE face à des dettes hétérogènes ?",
+      "choices": ["Monter les taux accroît les écarts de taux", "Baisser les taux creuse le chômage", "Les taux n'ont aucun effet"],
+      "answer": 0,
+      "feedback": "Monter les taux = accroître les écarts de taux entre pays ; les laisser = favoriser l'inflation (sept. 2023).",
+      "source": "cours",
+      "ref": "cours-inflation §4.5 [D §3.3.3.2]"
+    },
+    {
+      "id": "eurozone-2",
+      "level": "eurozone",
+      "topics": ["inflation", "recession"],
+      "q": "Face à un choc d'offre transitoire, que dit Lagarde ?",
+      "choices": ["Relever vite les taux", "Bloquer les prix", "Ne pas surréagir"],
+      "answer": 2,
+      "feedback": "Lagarde : ne pas surréagir aux chocs d'offre transitoires ; n'agir que si l'inflation durable gagne la sous-jacente.",
+      "source": "cours",
+      "ref": "cours-inflation §2.3 [D §1.3.2.1]"
+    }
+  ]
+}

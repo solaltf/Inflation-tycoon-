@@ -19,7 +19,7 @@ import {
 import { clamp, clamp01 } from '../math';
 import { GLOBAL, lambdaMonthly } from '../params/global';
 import { UK as P } from '../params/uk';
-import { genericAlerts, leanAgainstInflation, pricesFree, streak } from './common';
+import { geerolfView, genericAlerts, leanAgainstInflation, pricesFree, streak } from './common';
 import type { LevelContext, LevelDef } from './types';
 import { sampleShortRun } from '../signals';
 import type { GameState } from '../types';
@@ -33,7 +33,7 @@ function gapStar(ctx: LevelContext, levers: Record<string, number>, z: number): 
 }
 
 /** Coefficient de spirale ι × pass-through effectif (spirale active si ≥ 1, E4). */
-const spiralIndex = (s: GameState): number => (s.ext['iota'] ?? P.iota0) * (s.ext['chi'] ?? P.passThrough);
+export const spiralIndex = (s: GameState): number => (s.ext['iota'] ?? P.iota0) * (s.ext['chi'] ?? P.passThrough);
 
 export const ukLevel: LevelDef = {
   id: 'uk',
@@ -193,7 +193,7 @@ export const ukLevel: LevelDef = {
       longRunU: P.nairu,
       nairu: P.nairu,
       nawru: P.nawru,
-      geerolf: { regime: 'fixe', kappaT: GLOBAL.kappaTFixed, aggregateSlope: aggregateSlope(1, GLOBAL.omegaT, GLOBAL.kappaTFixed) },
+      geerolf: geerolfView(s, 1, false),
     };
   },
 };
