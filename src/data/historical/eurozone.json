@@ -1,0 +1,199 @@
+{
+  "level": "eurozone",
+  "title": "Zone euro, 2008-2023",
+  "source_files": [
+    "docs/cours-inflation.md",
+    "docs/cours-phillips.md"
+  ],
+  "points": [
+    {
+      "date": "2008",
+      "label": "Inflation annuelle zone €",
+      "value": 0.037,
+      "unit": "par an",
+      "source": "graphique",
+      "ref": "cours-inflation §2.3 (illustration 10)"
+    },
+    {
+      "date": "2009",
+      "label": "Inflation annuelle zone €",
+      "value": 0.01,
+      "unit": "par an",
+      "source": "graphique",
+      "ref": "cours-inflation §2.3 (illustration 10)"
+    },
+    {
+      "date": "2010",
+      "label": "Inflation annuelle zone €",
+      "value": 0.021,
+      "unit": "par an",
+      "source": "graphique",
+      "ref": "cours-inflation §2.3 (illustration 10)"
+    },
+    {
+      "date": "2011",
+      "label": "Inflation annuelle zone €",
+      "value": 0.031,
+      "unit": "par an",
+      "source": "graphique",
+      "ref": "cours-inflation §2.3 (illustration 10)"
+    },
+    {
+      "date": "2012",
+      "label": "Inflation annuelle zone €",
+      "value": 0.026,
+      "unit": "par an",
+      "source": "graphique",
+      "ref": "cours-inflation §2.3 (illustration 10)"
+    },
+    {
+      "date": "2013",
+      "label": "Inflation annuelle zone €",
+      "value": 0.015,
+      "unit": "par an",
+      "source": "graphique",
+      "ref": "cours-inflation §2.3 (illustration 10)"
+    },
+    {
+      "date": "2014",
+      "label": "Inflation annuelle zone €",
+      "value": 0.006,
+      "unit": "par an",
+      "source": "graphique",
+      "ref": "cours-inflation §2.3 (illustration 10)"
+    },
+    {
+      "date": "2015",
+      "label": "Inflation annuelle zone €",
+      "value": 0.001,
+      "unit": "par an",
+      "source": "graphique",
+      "ref": "cours-inflation §2.3 (illustration 10)"
+    },
+    {
+      "date": "2016",
+      "label": "Inflation annuelle zone €",
+      "value": 0.002,
+      "unit": "par an",
+      "source": "graphique",
+      "ref": "cours-inflation §2.3 (illustration 10)"
+    },
+    {
+      "date": "2017",
+      "label": "Inflation annuelle zone €",
+      "value": 0.017,
+      "unit": "par an",
+      "source": "graphique",
+      "ref": "cours-inflation §2.3 (illustration 10)"
+    },
+    {
+      "date": "2018",
+      "label": "Inflation annuelle zone €",
+      "value": 0.019,
+      "unit": "par an",
+      "source": "graphique",
+      "ref": "cours-inflation §2.3 (illustration 10)"
+    },
+    {
+      "date": "2019",
+      "label": "Inflation annuelle zone €",
+      "value": 0.015,
+      "unit": "par an",
+      "source": "graphique",
+      "ref": "cours-inflation §2.3 (illustration 10)"
+    },
+    {
+      "date": "2020-12",
+      "label": "Inflation France sur un an",
+      "value": 0.0,
+      "unit": "par an",
+      "source": "cours",
+      "ref": "cours-inflation §2.3 [D §1.3.2.1] ; errata n°4"
+    },
+    {
+      "date": "2021-09",
+      "label": "Inflation France sur un an",
+      "value": 0.021,
+      "unit": "par an",
+      "source": "cours",
+      "ref": "cours-inflation §2.3 [D §1.3.2.1] ; errata n°4"
+    },
+    {
+      "date": "2021-10",
+      "label": "Inflation France",
+      "value": 0.026,
+      "unit": "par an",
+      "source": "cours",
+      "ref": "cours-inflation §2.3"
+    },
+    {
+      "date": "2021-08",
+      "label": "Inflation zone €",
+      "value": 0.03,
+      "unit": "par an",
+      "source": "cours",
+      "ref": "cours-inflation §2.3 ; errata n°4"
+    },
+    {
+      "date": "2022-06",
+      "label": "Inflation États-Unis (record)",
+      "value": 0.091,
+      "unit": "par an",
+      "source": "cours",
+      "ref": "cours-inflation §4.5 ; errata n°8"
+    },
+    {
+      "date": "2023-08",
+      "label": "Inflation États-Unis",
+      "value": 0.037,
+      "unit": "par an",
+      "source": "cours",
+      "ref": "cours-inflation §4.5 ; errata n°8"
+    },
+    {
+      "date": "2023-09",
+      "label": "Fed : taux 5,25-5,5 %",
+      "value": {
+        "min": 0.0525,
+        "max": 0.055
+      },
+      "unit": "fraction",
+      "source": "cours",
+      "ref": "cours-inflation §4.5 ; errata n°8"
+    },
+    {
+      "date": "2011/2012",
+      "label": "LTRO",
+      "value": 1100,
+      "unit": "Mds€",
+      "source": "cours",
+      "ref": "cours-inflation §4.4"
+    },
+    {
+      "date": null,
+      "label": "PEPP porté à",
+      "value": 1350,
+      "unit": "Mds€",
+      "source": "cours",
+      "ref": "cours-inflation §4.5",
+      "note": "le 4 juin, horizon fin juin 2021 (année non écrite dans le cours)"
+    },
+    {
+      "date": null,
+      "label": "NextGenerationEU",
+      "value": 672.5,
+      "unit": "Mds€",
+      "source": "cours",
+      "ref": "cours-inflation §4.5",
+      "note": "prêts et subventions, + 47,5 Mds€ React-EU"
+    },
+    {
+      "date": null,
+      "label": "Cible BCE",
+      "value": 0.02,
+      "unit": "par an",
+      "source": "cours",
+      "ref": "cours-inflation §4.1 / §2.3"
+    }
+  ]
+}

@@ -309,7 +309,7 @@ Chaque fiche : **époque/décor**, **faits du cours**, **état initial**, **levi
 Pour **chaque niveau** (graine fixe) :
 1. **Ne rien faire ⇒ défaite** (aucun levier, aucune carte).
 2. **Spammer un seul levier au maximum ⇒ défaite** (pour **chacun** des leviers du niveau, y compris Édit du maximum ou taux directeur).
-3. **Stratégie « cours » ⇒ victoire tendue** : marge de victoire entre ⚙️ 3 % et 15 % de l'objectif (ni victoire triviale, ni impossible).
+3. **Stratégie « cours » ⇒ victoire tendue** : ~~marge de victoire entre ⚙️ 3 % et 15 % de l'objectif~~ → **définition retenue à l'étape 2 (§8)** : la stratégie du cours **gagne** ET une **variante dégradée** (une étape du cours en moins) **perd** (ni victoire triviale, ni impossible).
    - Allemagne : Dawes → arrêt de l'émission → Rentenmark → Reichsmark-or.
    - France 1945 : reconstruction + T ↑ + S ↑, sans relance.
    - R.-U. : relance modérée avec norme salariale `ẇ ≈ prod`.
@@ -326,12 +326,46 @@ Pour **chaque niveau** (graine fixe) :
 | Paramètre | Valeur | Remarque |
 |---|---|---|
 | `λ` (adaptation) | 0,25 / trimestre | E1 |
-| `α` (pente Phillips) | 1,0 avant 1980 ; 0,5 après | 0,5 ✅ ordre de grandeur |
+| `α` (pente Phillips) | 1,0 jusqu'à 1983 (R.-U., États-Unis) ; 0,5 ensuite | 0,5 ✅ ordre de grandeur ; États-Unis : 1,0 (fiche : 0,5), voir §8 |
 | `L` (retard des taux) | 6-12 mois (9 par défaut) | |
-| `κ` (chômage/gap) | 0,4 | |
+| `κ` (chômage/gap) | 0,4 (États-Unis : 0,6) | voir §8 |
 | `φ` (pass-through change) | 0,4 | |
 | `ω_T` | 0,35 | |
 | `κ_T` | 0,2 fixe / 0,7 flexible | |
 | `κ_w` | 0,5 | ✅ « la moitié » (Marczewski) |
 | `i_piege` | 0,5 % | ✅ ordre de grandeur Japon 1995 |
 | Vitesse 1x/2x/3x | 1/2/4 pas par seconde | |
+
+---
+
+## 8. Calibrage de l'étape 2 — écarts par rapport aux fiches (tous ⚙️ sauf mention)
+
+> Valeurs exactes : `src/engine/params/*.ts`. Aucun de ces chiffres n'est affiché comme venant du cours.
+
+### 8.1 Écarts transversaux
+| Sujet | Fiche (§2-§6) | Moteur (étape 2) | Raison |
+|---|---|---|---|
+| Ancrage de `πᵉ` (E1) | `πᵉ ← (1 − C)·πᵉ + C·π_cible` (instantané) | rappel **mensuel** `πᵉ += clamp01(pull·C)·(π_cible − πᵉ)`, `pull` par niveau (É.-U. 0,03 ; F 1983 0,05 ; Japon 0,01 ; zone € 0,02 ; Allemagne 0,3 après Rentenmark) | la forme instantanée cassait toute inflation en un mois dès `C ≈ 0,5` |
+| Mode Lucas (E2′) | `λ = 1`, `u − u* = −β·(π − πᵉ)` | surprise **de demande** : `surprise = 0,5·surprise₋₁ + (pression − pression anticipée avec les leviers du mois précédent)` ; `u = u* − κ·surprise` ; la pression anticipée passe dans `πᵉ` (`+ α·κ·pression_ant/12`) | même idée ✅ (seules les surprises comptent), sans boucle simultanée π ↔ πᵉ |
+| Mode Lucas — niveaux | tous | **R.-U., É.-U., F 1983, Japon, zone €** ; Rome, Allemagne, France 1945 : `MODE_NOT_APPLICABLE` (pas de courbe de Phillips) | |
+| Trappe (E6/E8) | `−b·(rᵉ − r*)·pass(i)` | `rᵉ > r*` : `−b·(rᵉ − r*)` **sans** `pass` ; `rᵉ < r*` : `−b·pass·(rᵉ − r*)` | ✅ « le taux réel monte malgré i = 0 » : un taux réel trop haut pèse toujours, seule la relance est bloquée |
+| Victoire tendue (§6.3) | marge 3-15 % | **cours gagne ET variante dégradée perd** (Japon : historique pur = défaite à la date limite avec `|π| < 1 %`) | marge non mesurable de façon homogène entre 8 objectifs différents |
+| Victoire et blocage des prix | — | toute victoire exige des **prix libres** (aucun blocage actif, rattrapage < 0,5 %) | sinon spammer le blocage « gagnait » (π gelée) |
+| Fenêtres de victoire | « à déc. » | victoire dès que la condition tient : É.-U. 3 mois ; F 1983 3 mois ; Japon 12 mois **à partir de 1998** ; zone € 12 mois **à partir de 2022** ; R.-U. **à la date limite** (24 derniers mois) | éviter des victoires précoces hors période historique |
+| E11 blocage | `σ, σ_d` | `S += 60·min(1, π_latent⁺)`, décroissance 12 %/mois, rattrapage 20 %/mois, frein d'activité 4 %·S/100 | |
+| Cartes | durées ⚙️ | C3 12, C4 6, C5 9, C6 3, C7 instantanée, C8 permanente, C9 12, C10 6, C11 6, C12 12 mois ; recharge 6 mois ; main ≤ 3 | C1 6 et C2 3 = ✅ |
+| Quiz | alerte critique + 6 mois | idem ; au plus un quiz « critique » tous les 3 mois | |
+
+### 8.2 Écarts par niveau
+- **Rome** : réforme disponible en janv. 306 (t = 60, ✅ date) ; π latente = 0,25·(1 − teneur) + 0,25·(1 − confiance/100) + 0,1·solde ; dévaluation 0,004·solde/mois ; montée de teneur 0,2/mois vers 0,95, freinée si solde > 0,6 ; confiance : vitesse 0,15, perte 0,5 par point d'inflation au-delà de 5 % ; grogne de l'armée sous 0,3. Victoire : réforme faite + confiance ≥ 70 + S ≤ 20 + prix libres. Le levier Structurel verrouillé lève `LOCKED_LEVER`.
+- **Allemagne** : déficit `def = (réparations + 0,55)·(1 + 2·π_m) − 1 − 0,3·austérité` (réparations 0,8 ✅ → 0,3 après Dawes ; **effet d'érosion fiscale** ajouté, idée non nommée dans le cours) ; création monétaire `0,2·χ·def + 0,2·(πᵉ_m − i_m)·mon` (crédit privé) ; vitesse : `lnV → ν·πᵉ_m` avec `ν = 2` à la vitesse 0,15/mois (au lieu de `V = V₀·exp(ν·πᵉ)` instantané) ; `λ` mensuel 0,35 ; démonétisation `exp(−1,2·(π_m − 0,5)⁺)`. Le Rentenmark est aussi un levier ponctuel (en plus de C7) : refusé si `def > 12 %` (non consommé, C − 0,05, pop − 2). Le Reichsmark-or lève `PRECONDITION_FAILED` sans Rentenmark + Dawes + 3 mois de prix stables. Dawes disponible en janv. 1924 (✅ 1924). Pas de choc de spéculation scripté ; `Confiance · possédants` réduit `ν` de 30 %. La stratégie du cours contient le déficit (austérité 0,5, monétisation 0,7) **avant** Dawes, puis Dawes → arrêt de l'émission → Rentenmark → Reichsmark.
+- **France 1945** : `T` et `S` proportionnels au revenu `Q` ; épargne spontanée 700 → 200 (25 %/mois, « désir de consommer » ✅ idée), fuite devant la monnaie `−0,25·π` ; appel à l'épargne ≤ 400, efficacité `exp(−π/0,4)` ; ajustement par les prix progressif `π_m = 0,15·(écart/O − érosion)` (×0,2 à la baisse) ; **canal salaire-consommation** : l'érosion du pouvoir d'achat est rattrapée à 25 %/mois (gel des salaires : ×0,3) au lieu d'une part fixe `κ_w = 0,5` ; épargne forcée = absorbe 50 % de l'écart (✅ ajustement par les quantités) mais ne compte pas dans l'écart de victoire ; reconstruction ≤ 500, capacité `+1,2·I/12` par mois après **18 mois** ; relance ≤ 400 ; impôts 1 400 → 1 900. Badges : `Keynes · fiscalité` (fiche : `Impôts · T`), `Marczewski · salaires` (fiche : `Salaires · gel`). Défaite « flambée » sur l'inflation mensuelle annualisée.
+- **Royaume-Uni** : `ẇ = a/u − c` avec `a = 0,0025026`, `c = 0,0455` (✅ 2,6 % à 3,5 % ; ẇ = 0 au NAWRU 5,5 % 📈) ; prix lissés (0,1/mois) ; `ι` dérive (+0,004/mois sous 3,5 % de chômage) ; `u` de base 4,5 % avec hystérèse 0,004 ; dérive de demande fordiste jusqu'à +3 % ; `π*` = 3,1 % ✅ (OCDE Ensemble 1960-68) ; crise de la livre si `B < −2`. `Plafond · salaires` **fusionné** dans `Négociation · salaires` ; `Rigueur · budget` = valeurs négatives du levier budgétaire.
+- **États-Unis** : `α = 1,0` (fiche : 0,5) et `κ = 0,6` (≈ 7,8/12,5 ✅) pour retrouver un ratio de sacrifice proche de Volcker ; `L = 9` ; tracteurs : `i ≥ 15 %` pendant 3 mois ⇒ pop − 3 (recharge 12 mois) ; Mexique : août 1982 (✅ 1982) si `i` moyen ≥ 13 % ⇒ demande − 1 pt pendant 6 mois, pop − 3. Victoire : `π ≤ 4 %` 3 mois + pop ≥ 15.
+- **France 1983** : `π*` SME 3,5 % ; salaires désindexés suivant une **norme** `C·cible + (1 − C)·πᵉ` ; effet concurrence **transitoire** (montée 24 mois) ; solde `B` : sensibilité à `q` 0,4, à la relance 2,0, à l'écart 0,6, ajustement 1/24, compétitivité hors-prix jusqu'à +4,5 pts (vitesse 0,02) ; faillites si dette privée ≥ 1,6. La dévaluation est un levier ponctuel qui provoque la défaite `sortie_du_sme` (fiche : « verrouillé » et « tentative = défaite » ; la seconde est retenue). Le bouton `Geerolf · taux réel` est un affichage sans effet.
+- **Japon** : choc bancaire (report 0,8 de la chute d'actifs ✅ −60 %, credit crunch 8 pts de demande au maximum) ; `c = 0,3` ; πᵉ « collée » : `λ` × 0,3 à la hausse si les salaires ne suivent pas ; plancher nominal −1,5 % (souplesse 0,3) ; poussée salariale `1,2 %·w·(1 − πᵉ/cible)⁺` (plafonnée quand πᵉ atteint la cible) ; QE en `√QE` ; base monétaire ×3 en 60 mois à QE = 1 (✅ ×3 2010-2015). L'historique pur finit à **+0,3 %** en 2016 (✅ −0,1 %) et à **211 %** de dette (✅ 250 % en 2015) : écarts assumés du modèle.
+- **Zone euro** : Covid en mars 2020 (✅ mois des TLTRO) : choc de demande −12 pts, décroissance 0,92/mois ; trajectoire du choc d'offre interpolée (repli mi-2020, pic mi-2022 = dates ✅, amplitudes ⚙️) ; effets de second tour `(0,15 + 0,4·indexation)·s` décalés de 6 mois ; **πᵉ s'adapte sur la sous-jacente** (✅ Lagarde) ; spread `1 % + 2 %·(d_S − 1)⁺ + 0,36·(i − 1 %)⁺·d_S − QE − LTRO − PEPP`. `Lagarde · patience` n'est pas un levier (= ne rien changer) ; PEPP = carte C5.
+
+### 8.3 Points à vérifier (moteur)
+- **Mode Lucas et retard des taux** : l'effet d'un changement de taux arrive après `L` mois, déjà connu ⇒ il ne crée **jamais** de surprise ; seules les mesures budgétaires immédiates et les chocs (`lucasShocks`) en créent. À discuter (lecture stricte de Lucas 1972 : une décision monétaire **inattendue** devrait surprendre).
+- **Allemagne** : le cours ne quantifie ni la vitesse de circulation ni l'érosion des recettes ; la date de l'explosion dans le jeu (inaction : démonétisation en fév. 1923) n'est **pas** un repère du cours.

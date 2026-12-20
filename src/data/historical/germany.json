@@ -1,0 +1,78 @@
+{
+  "level": "germany",
+  "title": "Allemagne, 1914-1924",
+  "source_files": [
+    "docs/cours-inflation.md",
+    "docs/cours-phillips.md"
+  ],
+  "points": [
+    {
+      "date": "1914",
+      "label": "1 $ en marks",
+      "value": 4.2,
+      "unit": "marks",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §3.1.2.4]"
+    },
+    {
+      "date": "1921",
+      "label": "1 $ en marks",
+      "value": 60,
+      "unit": "marks",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §3.1.2.4]"
+    },
+    {
+      "date": "1923-11",
+      "label": "1 $ en marks",
+      "value": 4200000000000.0,
+      "unit": "marks",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §3.1.2.4]",
+      "note": "4 200 milliards de marks"
+    },
+    {
+      "date": "1923-11",
+      "label": "1 kg de pain",
+      "value": 600000000000.0,
+      "unit": "marks",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §3.1.2.4]",
+      "note": "600 milliards de marks"
+    },
+    {
+      "date": "1920-12",
+      "label": "Masse monétaire",
+      "value": 81000000000.0,
+      "unit": "marks",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §3.1.2.4]",
+      "note": "81 Mds (fin 1920)"
+    },
+    {
+      "date": "1923-06",
+      "label": "Masse monétaire",
+      "value": 116000000000000.0,
+      "unit": "marks",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §3.1.2.4]",
+      "note": "116 000 Mds (mi-1923)"
+    },
+    {
+      "date": "1924",
+      "label": "Réparations = 80 % des revenus de l'État ; plans Dawes, Rentenmark",
+      "value": 0.8,
+      "unit": "part des revenus",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.3]"
+    },
+    {
+      "date": "1924-08",
+      "label": "Reichsmark gagé sur l'or",
+      "value": null,
+      "unit": null,
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.3]"
+    }
+  ]
+}
