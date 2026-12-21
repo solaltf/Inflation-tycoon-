@@ -5,9 +5,10 @@ import type { Difficulty, GameState, LevelId } from './engine';
 import { LEVEL_ORDER } from './engine';
 import { GameScreen } from './components/GameScreen';
 import { Home } from './components/Home';
+import { Notebook } from './components/Notebook';
 import { bulletsOf } from './components/Screens';
 import { levelMeta } from './game/levelMeta';
-import { loadSave, persist } from './game/storage';
+import { defaultSave, loadSave, persist } from './game/storage';
 import type { Save } from './game/storage';
 
 interface Run {
@@ -20,6 +21,7 @@ interface Run {
 export function App() {
   const [save, setSave] = useState<Save>(loadSave);
   const [run, setRun] = useState<Run | null>(null);
+  const [book, setBook] = useState(false);
 
   const update = useCallback((patch: Partial<Save> | ((s: Save) => Save)) => {
     setSave((s) => {
@@ -37,6 +39,18 @@ export function App() {
     },
     [save.difficulty],
   );
+
+  const onMastered = useCallback(
+    (id: string): void => {
+      update((s) => (s.mastered.includes(id) ? s : { ...s, mastered: [...s.mastered, id] }));
+    },
+    [update],
+  );
+
+  const resetProgress = useCallback((): void => {
+    update(defaultSave());
+    setRun(null);
+  }, [update]);
 
   const onVictory = useCallback(
     (g: GameState): void => {
@@ -60,16 +74,30 @@ export function App() {
     [update],
   );
 
-  if (!run) return <Home save={save} onPlay={start} onChange={update} />;
+  const notebook = book ? <Notebook save={save} onClose={() => setBook(false)} onReset={resetProgress} /> : null;
+  if (!run) {
+    return (
+      <>
+        <Home save={save} onPlay={start} onChange={update} onOpenBook={() => setBook(true)} />
+        {notebook}
+      </>
+    );
+  }
   return (
-    <GameScreen
-      key={run.key}
-      level={run.level}
-      difficulty={run.difficulty}
-      onExit={() => setRun(null)}
-      onRetry={() => start(run.level)}
-      onNext={start}
-      onVictory={onVictory}
-    />
+    <>
+      <GameScreen
+        key={run.key}
+        level={run.level}
+        difficulty={run.difficulty}
+        onExit={() => setRun(null)}
+        onRetry={() => start(run.level)}
+        onNext={start}
+        onVictory={onVictory}
+        mastered={save.mastered}
+        onMastered={onMastered}
+        onNotebook={() => setBook(true)}
+      />
+      {notebook}
+    </>
   );
 }

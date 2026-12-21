@@ -42,6 +42,7 @@ export function QuizCard({ trigger, question, answer, onPick, onContinue }: Prop
             {answer.correct ? '✓ Bonne réponse. ' : ''}
             {q.feedback}
           </p>
+          <p className="quiz-ref">📖 {q.ref}</p>
           <button className="btn primary" autoFocus onClick={onContinue}>
             Continuer
           </button>

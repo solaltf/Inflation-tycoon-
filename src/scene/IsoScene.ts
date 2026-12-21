@@ -44,8 +44,11 @@ const VIEW = 38;
 
 export class IsoScene {
   readonly renderer: THREE.WebGLRenderer;
-  /** Crochet de QA (jamais renseigné par le jeu) : force des indices / signaux pour vérifier un état visuel précis. */
-  qaOverride: { cues?: Partial<SceneCues>; signals?: Partial<VisualSignals> } | null = null;
+  /**
+   * Crochet de QA (jamais renseigné par le jeu, uniquement lu en développement) : force des indices / signaux pour
+   * vérifier un état visuel précis. `declare` : aucun code émis ; en production, la lecture est éliminée du bundle.
+   */
+  declare qaOverride?: { cues?: Partial<SceneCues>; signals?: Partial<VisualSignals> } | null;
   private scene = new THREE.Scene();
   private camera: THREE.OrthographicCamera;
   private controls: OrbitControls;
@@ -270,8 +273,10 @@ export class IsoScene {
   update(f: SceneFrame, realDt: number): void {
     const dt = f.paused ? 0 : Math.min(realDt, 0.1);
     this.time += dt;
-    const qa = this.qaOverride;
-    if (qa) f = { ...f, signals: { ...f.signals, ...qa.signals }, cues: { ...f.cues, ...qa.cues } };
+    if (import.meta.env.DEV) {
+      const qa = this.qaOverride;
+      if (qa) f = { ...f, signals: { ...f.signals, ...qa.signals }, cues: { ...f.cues, ...qa.cues } };
+    }
     this.frame.signals = f.signals;
     this.frame.cues = f.cues;
     this.frame.time = this.time;

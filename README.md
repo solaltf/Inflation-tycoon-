@@ -2,7 +2,7 @@
 
 Jeu de simulation macroéconomique 3D isométrique pour réviser l'ESH (CPGE ECG 2) sur **l'inflation, la déflation et la courbe de Phillips**. Tu diriges la politique économique d'un pays à huit époques (de Rome en 301 à la zone euro en 2023) ; chaque victoire (*rebirth*) change la carte, l'époque et la règle du jeu.
 
-> **État du projet : étape 3 sur 5.** Les synthèses du cours, le moteur économique et l'interface complète (HUD, courbe de Phillips SVG, quiz, rebirth, écrans d'échec, responsive téléphone/tablette) sont prêts : **le jeu est jouable et publiable**. La scène 3D isométrique (Three.js) remplacera la vue SVG provisoire à l'étape 4.
+> **État du projet : v1.0, prête à jouer.** Les 8 niveaux (Rome → zone euro) sont jouables avec leur décor 3D isométrique d'époque, l'interface complète (HUD, courbe de Phillips SVG, leviers, cartes « sorts », rebirth, écrans d'échec, responsive téléphone/tablette), une banque de **75 questions « Conseil de crise »** tirées uniquement des synthèses du cours, et un **Carnet de copie** (puces débloquées par niveau, compteur de maîtrise, réinitialisation de la progression).
 
 ## Jouer sur ton téléphone ou ta tablette — 4 étapes
 
@@ -28,7 +28,8 @@ Il faut [Node.js](https://nodejs.org) (version 22 ou plus).
 ```bash
 npm install        # une seule fois : télécharge les outils
 npm run dev        # lance le jeu sur http://localhost:5173
-npm test           # lance les tests du moteur
+npm test           # lance tous les tests (moteur, banque de quiz, scène)
+npm run test:balance  # tests du moteur : anti-exploit, équilibrage, données
 npm run build      # fabrique le site final dans le dossier dist/
 ```
 
@@ -40,12 +41,18 @@ npm run build      # fabrique le site final dans le dossier dist/
 | `docs/scenarios-specs.md` | Équations, niveaux, conditions de victoire/défaite, badges et courbes de référence |
 | `CLAUDE.md` | Règles du projet (architecture, esthétique, interdiction d'inventer des données) |
 | `.claude/skills/` | Cinq guides spécialisés (moteur, 3D, contenu du cours, interface, équilibrage) |
-| `src/` *(à venir)* | `engine/` (logique économique pure + tests), `data/`, `scene/` (Three.js), `components/` (interface) |
+| `src/` | `engine/` (logique économique pure + tests), `data/` (niveaux, quiz, repères historiques), `scene/` (Three.js), `game/` + `components/` (interface) |
 | `.github/workflows/deploy.yml` | Publication automatique sur GitHub Pages à chaque mise à jour de `main` |
 
 ## Les 8 niveaux
 
 Tuto **Rome** (301-307) · 1 **Allemagne** (1922-24) · 2 **France** (1945-48) · 3 **Royaume-Uni** (1958-68) · 4 **États-Unis** (1979-83) · 5 **France** (1983-93) · 6 **Japon** (1991-2016) · 7 **Zone euro** (2015-2023).
+
+## Quiz et progression
+
+- **75 questions** « Conseil de crise » : 42 propres aux 8 niveaux (5 à 7 par niveau) et 33 transverses (définitions, mesure, histoire longue, origines, régulation, effets et politiques), tirables sur les niveaux pertinents. Chaque question a 3 choix, un feedback d'une ligne (auteur + date) et la référence de la section de `docs/`.
+- Une question réussie est **maîtrisée** : elle ne revient plus tant qu'il en reste d'autres à poser (compteur « Quiz maîtrisés : n / 75 » sur l'accueil et dans le Carnet).
+- Tout est sauvegardé dans le `localStorage` du navigateur. **Carnet → Réinitialiser la progression** (avec confirmation) permet de recommencer de zéro.
 
 ## Note sur les sources
 

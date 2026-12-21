@@ -28,6 +28,8 @@ export interface UiState {
   speed: Speed;
   /** Questions déjà posées dans cette partie. */
   asked: string[];
+  /** Questions maîtrisées (sauvegarde + réussites de cette partie) : elles ne reviennent qu'en dernier recours. */
+  mastered: string[];
   /** Feedback du Conseil de crise affiché après la réponse (le temps reste en pause jusqu'à « Continuer »). */
   quizAnswer: QuizAnswer | null;
   /** Reprendre la lecture quand le quiz est refermé. */
@@ -51,11 +53,12 @@ export type Msg =
 
 const SILENT = new Set(['victory', 'defeat', 'card_played']);
 
-export const initUi = (level: LevelId, difficulty: Difficulty): UiState => ({
+export const initUi = (level: LevelId, difficulty: Difficulty, mastered: readonly string[] = []): UiState => ({
   game: createGame(level, { difficulty }),
   playing: false,
   speed: level === 'japan' ? 3 : 1,
   asked: [],
+  mastered: [...mastered],
   quizAnswer: null,
   resumeAfter: false,
   toasts: [],
@@ -125,7 +128,7 @@ export function reducer(ui: UiState, msg: Msg): UiState {
     case 'answer': {
       const trig = ui.game.quizTrigger;
       if (!trig) return ui;
-      const question = pickQuestion(ui.game.level, trig, ui.asked);
+      const question = pickQuestion(ui.game.level, trig, ui.asked, ui.mastered);
       if (!question) {
         // Banque vide pour ce niveau : on referme sans pénalité de score.
         return { ...ui, game: applyAction(ui.game, { type: 'answerQuiz', correct: false }), playing: ui.resumeAfter, resumeAfter: false };
@@ -133,7 +136,8 @@ export function reducer(ui: UiState, msg: Msg): UiState {
       const correct = msg.picked === question.answer;
       const before = ui.game;
       const game = applyAction(before, { type: 'answerQuiz', correct });
-      const next: UiState = { ...ui, game, asked: [...ui.asked, question.id], quizAnswer: { question, picked: msg.picked, correct } };
+      const mastered = correct && !ui.mastered.includes(question.id) ? [...ui.mastered, question.id] : ui.mastered;
+      const next: UiState = { ...ui, game, asked: [...ui.asked, question.id], mastered, quizAnswer: { question, picked: msg.picked, correct } };
       return withToasts(next, eventToasts(before, game, before.eventsQueue.length));
     }
     case 'resume':
@@ -141,8 +145,8 @@ export function reducer(ui: UiState, msg: Msg): UiState {
   }
 }
 
-export function useGame(level: LevelId, difficulty: Difficulty): [UiState, (m: Msg) => void] {
-  const [ui, dispatch] = useReducer(reducer, undefined, () => initUi(level, difficulty));
+export function useGame(level: LevelId, difficulty: Difficulty, mastered: readonly string[] = []): [UiState, (m: Msg) => void] {
+  const [ui, dispatch] = useReducer(reducer, undefined, () => initUi(level, difficulty, mastered));
 
   useEffect(() => {
     if (!ui.playing) return;

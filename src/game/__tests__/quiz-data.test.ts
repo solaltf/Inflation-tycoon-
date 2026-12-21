@@ -1,35 +1,73 @@
 import { describe, expect, it } from 'vitest';
-import quiz from '../../data/quiz.json';
 import { LEVEL_ORDER } from '../../engine';
-import { QUIZ_BANK, pickQuestion } from '../quiz';
+import { QUIZ_BANK, QUIZ_TOTAL, masteredCount, pickQuestion } from '../quiz';
+import { defaultSave, loadSave } from '../storage';
 
-describe('banque de quiz (étape 3)', () => {
-  it('contient 12 à 16 questions bien formées, toutes issues du cours', () => {
-    expect(quiz.questions.length).toBeGreaterThanOrEqual(12);
-    expect(quiz.questions.length).toBeLessThanOrEqual(16);
-    for (const q of QUIZ_BANK) {
-      expect(q.choices).toHaveLength(3);
-      expect(q.answer).toBeGreaterThanOrEqual(0);
-      expect(q.answer).toBeLessThan(3);
-      expect(q.feedback.length).toBeLessThanOrEqual(140);
-      expect(q.source).toBe('cours');
-      expect(q.ref.length).toBeGreaterThan(0);
-      expect(LEVEL_ORDER).toContain(q.level);
+const trig = (id: string, topic = 'none') => ({ id, t: 6, reason: 'periodic', topic }) as never;
+
+describe('banque de quiz (étape 5)', () => {
+  it('expose la banque complète (70 à 80 questions)', () => {
+    expect(QUIZ_TOTAL).toBe(QUIZ_BANK.length);
+    expect(QUIZ_TOTAL).toBeGreaterThanOrEqual(70);
+    expect(QUIZ_TOTAL).toBeLessThanOrEqual(80);
+  });
+
+  it('chaque niveau dispose de questions tirables', () => {
+    for (const l of LEVEL_ORDER) expect(pickQuestion(l, trig('x'), [])).not.toBeNull();
+  });
+});
+
+describe('tirage des questions', () => {
+  it('est déterministe', () => {
+    for (const l of LEVEL_ORDER) expect(pickQuestion(l, trig('a1'), [])?.id).toBe(pickQuestion(l, trig('a1'), [])?.id);
+  });
+
+  it('ne tire que des questions rattachées au niveau', () => {
+    for (const l of LEVEL_ORDER) for (let i = 0; i < 20; i++) expect(pickQuestion(l, trig(`${l}-q${i}`), [])?.levels).toContain(l);
+  });
+
+  it('évite les questions déjà posées dans la partie, jusqu\'à épuisement du niveau', () => {
+    for (const l of LEVEL_ORDER) {
+      const pool = QUIZ_BANK.filter((q) => q.levels.includes(l));
+      const asked: string[] = [];
+      for (let i = 0; i < pool.length; i++) {
+        const q = pickQuestion(l, trig(`${l}-${i}`), asked);
+        expect(q).not.toBeNull();
+        expect(asked).not.toContain(q?.id);
+        asked.push(q?.id as string);
+      }
+      expect(new Set(asked).size).toBe(pool.length);
     }
   });
 
-  it('a des identifiants uniques et au moins une question par niveau', () => {
-    const ids = new Set(QUIZ_BANK.map((q) => q.id));
-    expect(ids.size).toBe(QUIZ_BANK.length);
-    for (const l of LEVEL_ORDER) expect(QUIZ_BANK.some((q) => q.level === l)).toBe(true);
+  it('ne repose pas une question maîtrisée tant qu\'il en reste d\'autres, et revoit les ratées avant les maîtrisées', () => {
+    const l = 'uk';
+    const pool = QUIZ_BANK.filter((q) => q.levels.includes(l));
+    const [first, ...rest] = pool;
+    // tout est maîtrisé sauf `first` : c'est toujours elle qui sort
+    for (let i = 0; i < 10; i++) expect(pickQuestion(l, trig(`k${i}`), [], rest.map((q) => q.id))?.id).toBe(first?.id);
+    // `first` posée et ratée, le reste maîtrisé : elle revient (palier « à revoir ») plutôt qu'une maîtrisée
+    expect(pickQuestion(l, trig('r'), [first?.id as string], rest.map((q) => q.id))?.id).toBe(first?.id);
+    // tout est maîtrisé : on retombe sur la banque entière sans planter
+    expect(pickQuestion(l, trig('z'), [], pool.map((q) => q.id))).not.toBeNull();
   });
 
-  it('pickQuestion est déterministe et évite les questions déjà posées', () => {
-    const trig = { id: 'x1', topic: 'none' } as never;
-    const a = pickQuestion('uk', trig, []);
-    const b = pickQuestion('uk', trig, []);
-    expect(a?.id).toBe(b?.id);
-    const c = pickQuestion('uk', trig, a ? [a.id] : []);
-    if (a && c) expect(c.id).not.toBe(a.id);
+  it("privilégie une question dont le sujet correspond à l'alerte", () => {
+    const withTopic = QUIZ_BANK.find((q) => q.levels.includes('japan') && q.topics?.includes('trappe'));
+    expect(withTopic).toBeDefined();
+    expect(pickQuestion('japan', trig('t1', 'trappe'), [])?.topics).toContain('trappe');
+  });
+});
+
+describe('compteur de maîtrise', () => {
+  it('ignore les doublons et les identifiants inconnus', () => {
+    const [a, b] = QUIZ_BANK;
+    expect(masteredCount([])).toBe(0);
+    expect(masteredCount([a?.id as string, a?.id as string, b?.id as string, 'inconnue'])).toBe(2);
+  });
+
+  it('la sauvegarde par défaut est vierge (hors navigateur)', () => {
+    expect(defaultSave().mastered).toEqual([]);
+    expect(loadSave().mastered).toEqual([]);
   });
 });

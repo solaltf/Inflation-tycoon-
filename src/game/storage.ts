@@ -17,6 +17,8 @@ export interface Save {
   difficulty: Difficulty;
   freeMode: boolean;
   notebook: NotebookEntry[];
+  /** Identifiants des questions du Conseil de crise déjà réussies (compteur de maîtrise du cours). */
+  mastered: string[];
 }
 
 const KEY = 'inflation-tycoon:save';
@@ -28,6 +30,7 @@ export const defaultSave = (): Save => ({
   difficulty: 'normal',
   freeMode: false,
   notebook: [],
+  mastered: [],
 });
 
 export function loadSave(): Save {
@@ -43,6 +46,7 @@ export function loadSave(): Save {
       difficulty: p.difficulty === 'lucas' || p.difficulty === 'lucasShocks' ? p.difficulty : 'normal',
       freeMode: p.freeMode === true,
       notebook: Array.isArray(p.notebook) ? p.notebook : d.notebook,
+      mastered: Array.isArray(p.mastered) ? [...new Set(p.mastered.filter((x): x is string => typeof x === 'string'))] : d.mastered,
     };
   } catch {
     return defaultSave();

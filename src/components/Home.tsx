@@ -1,8 +1,8 @@
 // Écran d'accueil : carte des 8 niveaux (Tuto Rome → N7), mode difficile « Lucas », révision libre, Carnet de copie.
 
-import { useState } from 'react';
 import type { Difficulty, LevelId } from '../engine';
 import { LEVEL_ORDER } from '../engine';
+import { MasteryChip } from './Notebook';
 import scenarios from '../data/scenarios.json';
 import { nf } from '../game/format';
 import { levelMeta } from '../game/levelMeta';
@@ -13,6 +13,7 @@ interface Props {
   save: Save;
   onPlay: (id: LevelId) => void;
   onChange: (patch: Partial<Save>) => void;
+  onOpenBook: () => void;
 }
 
 const DIFFS: [Difficulty, string, string][] = [
@@ -23,58 +24,16 @@ const DIFFS: [Difficulty, string, string][] = [
 
 const blurb = (id: LevelId): string => (scenarios.levels as Record<string, { blurb: string }>)[id]?.blurb ?? '';
 
-function Notebook({ save, onClose }: { save: Save; onClose: () => void }) {
-  return (
-    <div className="overlay" role="dialog" aria-modal="true" aria-label="Carnet de copie">
-      <div className="screen card">
-        <header className="screen-head">
-          <span className="big-emoji" aria-hidden="true">
-            📓
-          </span>
-          <div>
-            <h2>Carnet de copie</h2>
-            <p className="muted">Les notions débloquées à chaque rebirth</p>
-          </div>
-          <button className="btn btn-icon" onClick={onClose} aria-label="Fermer le carnet">
-            ✕
-          </button>
-        </header>
-        {save.notebook.length === 0 ? (
-          <p className="empty">Gagne un niveau pour remplir ton carnet.</p>
-        ) : (
-          LEVEL_ORDER.filter((id) => save.notebook.some((n) => n.level === id)).map((id) => (
-            <section key={id} className="nb-level">
-              <h3>
-                {levelMeta(id).emoji} {levelMeta(id).tag} · {levelMeta(id).name} <small>{levelMeta(id).era}</small>
-              </h3>
-              <ul className="bullets">
-                {save.notebook
-                  .filter((n) => n.level === id)
-                  .map((n) => (
-                    <li key={n.id}>
-                      {n.text}
-                      <small> · {n.ref}</small>
-                    </li>
-                  ))}
-              </ul>
-            </section>
-          ))
-        )}
-      </div>
-    </div>
-  );
-}
-
-export function Home({ save, onPlay, onChange }: Props) {
-  const [book, setBook] = useState(false);
+export function Home({ save, onPlay, onChange, onOpenBook }: Props) {
   return (
     <main className="home">
       <header className="home-head">
         <div>
           <h1>Inflation Tycoon</h1>
           <p className="muted">Dirige l’économie, révise l’ESH : inflation, déflation, courbe de Phillips.</p>
+          <MasteryChip mastered={save.mastered} />
         </div>
-        <button className="btn" onClick={() => setBook(true)}>
+        <button className="btn" onClick={onOpenBook}>
           📓 Carnet <span className="count">{save.notebook.length}</span>
         </button>
       </header>
@@ -130,7 +89,6 @@ export function Home({ save, onPlay, onChange }: Props) {
           );
         })}
       </ol>
-      {book && <Notebook save={save} onClose={() => setBook(false)} />}
     </main>
   );
 }

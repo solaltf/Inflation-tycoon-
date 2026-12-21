@@ -57,7 +57,7 @@ function SacrificeCompare({ game }: { game: GameState }) {
   );
 }
 
-export function RebirthScreen({ game, onMap, onRetry, onNext }: Common & { onNext: (id: LevelId) => void }) {
+export function RebirthScreen({ game, onMap, onRetry, onNext, onNotebook }: Common & { onNext: (id: LevelId) => void; onNotebook?: () => void }) {
   const meta = levelMeta(game.level);
   const r = game.outcome.rebirth;
   const next = nextLevel(game.level);
@@ -105,6 +105,11 @@ export function RebirthScreen({ game, onMap, onRetry, onNext }: Common & { onNex
           <button className="btn" onClick={onMap}>
             Carte
           </button>
+          {onNotebook && (
+            <button className="btn" onClick={onNotebook}>
+              📓 Carnet
+            </button>
+          )}
         </footer>
       </div>
     </div>

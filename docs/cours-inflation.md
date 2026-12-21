@@ -231,3 +231,4 @@ Anomalies repérées dans les PDFs du prof. Le jeu retient la version indiquée 
 - **Balance commerciale française** : l'unité (Mds€) est lue sur le graphique ; « −62,2 sur 12 mois » n'est pas daté.
 - **Stagflation, liste des pays** : le support écrit « 13 % en France, plus de 16 % en Grande-Bretagne, **plus de 20** » (pays et fin de phrase tronqués ; le tableau OCDE donne l'Italie à 20,4 % en 1980) ; non utilisé tel quel.
 - **Courbe de Phillips « en change fixes » (illustration 6)** : voir `cours-phillips.md` (l'intitulé parle d'**aplatissement** alors que le texte dit que la courbe est **vérifiée** en changes fixes).
+- **Formule de Helmut Schmidt** : le support la cite sans référence et la synthèse la marque « non vérifiée » (§4.3). Le quiz `eff-schmidt` la pose comme « formule citée en cours, non vérifiée » ; à retirer si le professeur ne la confirme pas.

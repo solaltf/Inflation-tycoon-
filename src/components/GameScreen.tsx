@@ -31,6 +31,10 @@ interface Props {
   onRetry: () => void;
   onNext: (id: LevelId) => void;
   onVictory: (game: GameState) => void;
+  /** Questions déjà maîtrisées (sauvegarde) et rappel quand une nouvelle est réussie. */
+  mastered: readonly string[];
+  onMastered: (id: string) => void;
+  onNotebook: () => void;
 }
 
 type Drawer = 'levers' | 'panel' | 'cards' | null;
@@ -56,9 +60,9 @@ function useCssEdge(ref: React.RefObject<HTMLElement | null>, root: React.RefObj
   });
 }
 
-export function GameScreen({ level, difficulty, onExit, onRetry, onNext, onVictory }: Props) {
+export function GameScreen({ level, difficulty, onExit, onRetry, onNext, onVictory, mastered, onMastered, onNotebook }: Props) {
   const meta = useMemo(() => levelMeta(level), [level]);
-  const [ui, dispatch] = useGame(level, difficulty);
+  const [ui, dispatch] = useGame(level, difficulty, mastered);
   const compact = useCompact();
   const [drawer, setDrawer] = useState<Drawer>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -77,11 +81,16 @@ export function GameScreen({ level, difficulty, onExit, onRetry, onNext, onVicto
     }
   }, [g, onVictory]);
 
+  const answered = ui.quizAnswer;
+  useEffect(() => {
+    if (answered?.correct) onMastered(answered.question.id);
+  }, [answered, onMastered]);
+
   useEffect(() => {
     if (!compact) setDrawer(null);
   }, [compact]);
 
-  const question = g.quizTrigger ? pickQuestion(g.level, g.quizTrigger, ui.asked) : null;
+  const question = g.quizTrigger ? pickQuestion(g.level, g.quizTrigger, ui.asked, ui.mastered) : null;
   const over = g.outcome.status !== 'playing';
   const panel =
     meta.panel === 'phillips' ? <PhillipsPanel game={g} meta={meta} dispatch={dispatch} /> : meta.panel === 'rome' ? <RomeChart game={g} /> : meta.panel === 'germany' ? <GermanyChart game={g} /> : <France1945Chart game={g} />;
@@ -166,7 +175,7 @@ export function GameScreen({ level, difficulty, onExit, onRetry, onNext, onVicto
         />
       )}
 
-      {g.outcome.status === 'victory' && <RebirthScreen game={g} onMap={onExit} onRetry={onRetry} onNext={onNext} />}
+      {g.outcome.status === 'victory' && <RebirthScreen game={g} onMap={onExit} onRetry={onRetry} onNext={onNext} onNotebook={onNotebook} />}
       {g.outcome.status === 'defeat' && <DefeatScreen game={g} onMap={onExit} onRetry={onRetry} />}
     </div>
   );
