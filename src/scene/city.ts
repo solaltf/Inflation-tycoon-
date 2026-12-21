@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { lamp, park, shade, tree } from './buildings';
 import { GeoBuilder, prng } from './kit';
-import type { BlockCtx, CityOut, Theme } from './types';
+import type { BlockCtx, BlockKind, CityOut, Theme, ThemeId } from './types';
 
 /** Pas de la grille (lot + rue), largeur de chaussée, largeur de trottoir, nombre de lots de part et d'autre du centre. */
 export const PITCH = 20;
@@ -16,7 +16,7 @@ export const HALF = (N + 0.5) * PITCH + ROAD / 2;
 /** Lignes de rue (axe) : ±10, ±30, ±50, ±70. */
 export const ROAD_LINES: number[] = Array.from({ length: 2 * N + 2 }, (_, k) => (k - N - 0.5) * PITCH);
 
-type Kind = 'market' | 'bank' | 'signature' | 'industry' | 'construction' | 'park' | 'filler';
+type Kind = BlockKind;
 
 function kindOf(i: number, j: number): Kind {
   if (i === 0 && j === 0) return 'market';
@@ -41,6 +41,10 @@ export function emptyOut(): CityOut {
     tractorSpots: [],
     tractorEntry: { x: 46, z: -11.4 },
     edict: null,
+    gantries: [],
+    turbines: [],
+    ships: null,
+    rebuild: [],
   };
 }
 
@@ -94,7 +98,9 @@ function block(b: GeoBuilder, t: Theme, i: number, j: number, out: CityOut, rnd:
   const cz = j * PITCH;
   const lot = PITCH - ROAD;
   const size = lot - 2 * WALK;
-  const kind = kindOf(i, j);
+  const kind = t.layout?.(i, j) ?? kindOf(i, j);
+  // lot libre : rempli par le décor de l'époque (quai, parc éolien…)
+  if (kind === 'void') return;
   // trottoir surélevé + bordure
   b.box(cx, 0, cz, lot, 0.2, lot, p.sidewalk);
   b.box(cx, 0, cz, lot + 0.12, 0.12, lot + 0.12, p.curb);
@@ -116,10 +122,10 @@ function block(b: GeoBuilder, t: Theme, i: number, j: number, out: CityOut, rnd:
       t.industry(b, ctx);
       break;
     case 'construction':
-      construction(b, t, ctx);
+      (t.construction ?? ((bb, cc) => construction(bb, t, cc)))(b, ctx);
       break;
     case 'park':
-      park(b, ctx, p);
+      (t.park ?? ((bb, cc) => park(bb, cc, p)))(b, ctx);
       break;
     default:
       t.filler(b, ctx, Math.max(Math.abs(i), Math.abs(j)));
@@ -200,9 +206,12 @@ export interface CityBuild {
   out: CityOut;
 }
 
+/** Graines de variété visuelle (aspect stable d'une partie à l'autre). */
+const SEEDS: Record<ThemeId, number> = { rome: 301, germany: 1923, france1945: 1945, uk: 1958, us: 1980, france1983: 1983, japan: 1991, eurozone: 2015 };
+
 export function buildCity(t: Theme, out: CityOut): CityBuild {
   const b = new GeoBuilder();
-  const rnd = prng(t.id === 'rome' ? 301 : t.id === 'germany' ? 1923 : 1980);
+  const rnd = prng(SEEDS[t.id]);
   roads(b, t);
   for (let i = -N; i <= N; i++) for (let j = -N; j <= N; j++) block(b, t, i, j, out, rnd);
   t.decor(b, out, HALF);

@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { LevelId, VisualSignals } from '../engine';
 import { Barrows, Cranes, Crowd, Goods, MarczLoop, Smoke, Snow, Tractors, Traffic } from './actors';
+import { Beacons, Fleet, Gantries, Rebuild, Ships, Turbines } from './actorsExtra';
 import type { Actor, ActorCtx, FrameInput } from './actors';
 import { HALF, buildCity, emptyOut } from './city';
 import { Disposer, createMood, moodMaterial } from './kit';
@@ -43,6 +44,8 @@ const VIEW = 38;
 
 export class IsoScene {
   readonly renderer: THREE.WebGLRenderer;
+  /** Crochet de QA (jamais renseigné par le jeu) : force des indices / signaux pour vérifier un état visuel précis. */
+  qaOverride: { cues?: Partial<SceneCues>; signals?: Partial<VisualSignals> } | null = null;
   private scene = new THREE.Scene();
   private camera: THREE.OrthographicCamera;
   private controls: OrbitControls;
@@ -67,8 +70,10 @@ export class IsoScene {
   private fpsFrames = 0;
   private warm = 0;
   private frost = 0;
-  private frame: FrameInput = { signals: { factorySmoke: 0.5, protestLevel: 0, shortageLevel: 0, frostLevel: 0, marczewskiLoopIntensity: 0, velocitySpeed: 0.3, constructionActivity: 0.5 }, cues: NO_CUES, time: 0, quality: 1, focus: new THREE.Vector3() };
+  private frame: FrameInput = { signals: { factorySmoke: 0.5, protestLevel: 0, shortageLevel: 0, frostLevel: 0, marczewskiLoopIntensity: 0, velocitySpeed: 0.3, constructionActivity: 0.5 }, cues: NO_CUES, time: 0, quality: 1, focus: new THREE.Vector3(), frost: 0 };
   private tmp = new THREE.Vector3();
+  private camOffset = new THREE.Vector3();
+  private lightColors: { sun: THREE.Color; sunC: THREE.Color; hemi: THREE.Color; hemiC: THREE.Color; ground: THREE.Color; groundC: THREE.Color } | null = null;
   private onChange = (): void => {
     this.clampTarget();
     this.dirty = true;
@@ -85,7 +90,8 @@ export class IsoScene {
     this.renderer.toneMappingExposure = 1.0;
 
     this.camera = new THREE.OrthographicCamera(-VIEW, VIEW, VIEW, -VIEW, 1, 600);
-    this.camera.position.set(Math.cos(ELEV) * Math.sin(AZIM) * DIST, Math.sin(ELEV) * DIST, Math.cos(ELEV) * Math.cos(AZIM) * DIST);
+    this.camOffset.set(Math.cos(ELEV) * Math.sin(AZIM) * DIST, Math.sin(ELEV) * DIST, Math.cos(ELEV) * Math.cos(AZIM) * DIST);
+    this.camera.position.copy(this.camOffset);
     this.camera.lookAt(0, 0, 0);
 
     this.controls = new OrbitControls(this.camera, canvas);
@@ -143,6 +149,10 @@ export class IsoScene {
     this.hemi.intensity = theme.light.hemiIntensity;
     this.sun.color.set(theme.light.sun);
     this.sun.intensity = theme.light.sunIntensity;
+    const cl = theme.light.cold;
+    this.lightColors = cl
+      ? { sun: new THREE.Color(theme.light.sun), sunC: new THREE.Color(cl.sun), hemi: new THREE.Color(theme.light.hemiSky), hemiC: new THREE.Color(cl.hemiSky), ground: new THREE.Color(theme.light.hemiGround), groundC: new THREE.Color(cl.hemiGround) }
+      : null;
 
     const d = this.levelDisposer;
     const vc = d.track(moodMaterial(this.mood, { vertexColors: true }));
@@ -165,9 +175,30 @@ export class IsoScene {
     this.actors = [new Traffic(ctx), new Crowd(ctx), new Smoke(ctx), new Goods(ctx), new Cranes(ctx), new Snow(ctx), new MarczLoop(ctx)];
     if (theme.id === 'germany' || level === 'germany') this.actors.push(new Barrows(ctx));
     if (level === 'us') this.actors.push(new Tractors(ctx));
+    // acteurs propres à l'époque : flottes (bus, camions), cargos, portiques, éoliennes, reconstruction, balises
+    (theme.fleets ?? []).forEach((spec, k) => this.actors.push(new Fleet(ctx, spec, 900 + k * 17)));
+    for (const x of theme.extras ?? []) {
+      if (x === 'ships') this.actors.push(new Ships(ctx));
+      else if (x === 'gantries') this.actors.push(new Gantries(ctx));
+      else if (x === 'turbines') this.actors.push(new Turbines(ctx));
+      else if (x === 'rebuild') this.actors.push(new Rebuild(ctx));
+      else this.actors.push(new Beacons(ctx));
+    }
+    this.applyFocus(theme);
     // premier pas : place les acteurs sans attendre
     for (const a of this.actors) a.update(0, this.frame);
     this.dirty = true;
+  }
+
+  /** Vue d'ouverture : centrée sur le point d'intérêt de l'époque (port, éoliennes…), zoom 1, élévation isométrique. */
+  private applyFocus(theme: Theme): void {
+    const f = theme.focus ?? { x: 0, z: 0 };
+    this.controls.target.set(f.x, 0, f.z);
+    this.camera.position.set(f.x, 0, f.z).add(this.camOffset);
+    this.camera.zoom = 1;
+    this.camera.updateProjectionMatrix();
+    this.controls.update();
+    this.controls.saveState();
   }
 
   private clearLevel(): void {
@@ -239,6 +270,8 @@ export class IsoScene {
   update(f: SceneFrame, realDt: number): void {
     const dt = f.paused ? 0 : Math.min(realDt, 0.1);
     this.time += dt;
+    const qa = this.qaOverride;
+    if (qa) f = { ...f, signals: { ...f.signals, ...qa.signals }, cues: { ...f.cues, ...qa.cues } };
     this.frame.signals = f.signals;
     this.frame.cues = f.cues;
     this.frame.time = this.time;
@@ -247,11 +280,14 @@ export class IsoScene {
     if (this.controls.update()) this.dirty = true;
     // humeur : gel et chaleur lissés
     const k = Math.min(1, realDt * 2);
-    this.frost += (f.signals.frostLevel - this.frost) * k;
+    const frostTarget = Math.max(f.signals.frostLevel, f.cues.frostFloor);
+    this.frost += (frostTarget - this.frost) * k;
     this.warm += (f.cues.heat - this.warm) * k;
     this.mood.uFrost.value = this.frost;
     this.mood.uWarm.value = this.warm;
-    if (dt > 0 || Math.abs(f.signals.frostLevel - this.frost) > 0.002 || Math.abs(f.cues.heat - this.warm) > 0.002) this.dirty = true;
+    this.frame.frost = this.frost;
+    if (dt > 0 || Math.abs(frostTarget - this.frost) > 0.002 || Math.abs(f.cues.heat - this.warm) > 0.002) this.dirty = true;
+    this.blendLight();
     for (const a of this.actors) a.update(dt, this.frame);
     // ombre qui suit la vue
     const t = this.controls.target;
@@ -263,6 +299,19 @@ export class IsoScene {
       this.dirty = false;
       this.watchFps(realDt);
     }
+  }
+
+  /** Lumière glacée (N6) : le soleil et l'hémisphère glissent vers leur variante froide avec le gel, et se réchauffent au dégel. */
+  private blendLight(): void {
+    const lc = this.lightColors;
+    const cold = this.theme?.light.cold;
+    if (!lc || !cold || !this.theme) return;
+    const l = this.theme.light;
+    const t = Math.min(1, this.frost);
+    this.sun.color.copy(lc.sun).lerp(lc.sunC, t);
+    this.sun.intensity = l.sunIntensity + (cold.sunIntensity - l.sunIntensity) * t;
+    this.hemi.color.copy(lc.hemi).lerp(lc.hemiC, t);
+    this.hemi.groundColor.copy(lc.ground).lerp(lc.groundC, t);
   }
 
   /** Réduit la qualité (résolution, ombres, instances) si le FPS moyen passe sous 45. */

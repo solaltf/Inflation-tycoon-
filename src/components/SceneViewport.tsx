@@ -44,6 +44,11 @@ function bubblesOf(c: SceneCues, level: LevelId): Bubble[] {
   if (c.bankAlert) out.push({ id: 'balert', anchor: 'bank', lift: 0, dy: 0, cls: `tri ${c.bankAlert.severity}`, content: <span aria-hidden="true">!</span>, label: c.bankAlert.label });
   if (c.tractors) out.push({ id: 'tractors', anchor: 'bank', lift: 0, dy: 0, cls: 'bubble danger', content: <>🚜 C Street NW bloquée</>, label: 'Fermiers et tracteurs devant la Fed' });
   if (c.burning && level === 'germany') out.push({ id: 'burn', anchor: 'market', lift: 0, dy: 0, cls: 'bubble wage', content: <>🔥 « La monnaie brûle les doigts »</>, label: 'La monnaie brûle les doigts' });
+  // N7 : choc d'offre énergétique 2021-22 (indice visuel seulement, aucun chiffre).
+  if (level === 'eurozone' && c.energyShock >= 0.3) {
+    if (!c.factoryAlert) out.push({ id: 'energy-f', anchor: 'factory', lift: 0, dy: 0, cls: 'tri warning', content: <span aria-hidden="true">!</span>, label: 'Choc énergétique : la centrale tourne sous tension' });
+    if (c.energyShock >= 0.5) out.push({ id: 'energy-m', anchor: 'market', lift: 0, dy: 0, cls: 'bubble danger', content: <>⚡ Choc énergétique</>, label: 'Choc énergétique sur les prix' });
+  }
   // Empilement : les bulles d'une même ancre montent l'une au-dessus de l'autre.
   const used = new Map<string, number>();
   for (const b of out) {

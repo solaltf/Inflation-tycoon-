@@ -30,7 +30,12 @@ export interface FrameInput {
   quality: number;
   /** Centre de la vue (pour la neige). */
   focus: THREE.Vector3;
+  /** 0..1 : gel effectif (signal du moteur ou givre de fond de l'époque). */
+  frost: number;
 }
+
+/** Activité de chantier / circulation : indice d'époque si fourni, sinon signal du moteur. */
+export const activityOf = (f: FrameInput): number => (f.cues.build >= 0 ? f.cues.build : f.signals.constructionActivity);
 
 export interface Actor {
   update(dt: number, f: FrameInput): void;
@@ -43,7 +48,7 @@ const _s = new THREE.Vector3();
 const _c = new THREE.Color();
 const _c2 = new THREE.Color();
 const _up = new THREE.Vector3(0, 1, 0);
-const HIDDEN = new THREE.Matrix4().makeScale(0, 0, 0);
+export const HIDDEN = new THREE.Matrix4().makeScale(0, 0, 0);
 
 const lotHalf = (PITCH - ROAD) / 2;
 /** Hauteur du sol : trottoirs et lots sont surélevés, la chaussée est à 0. */
@@ -53,13 +58,13 @@ export function groundY(x: number, z: number): number {
   return Math.abs(lx) < lotHalf && Math.abs(lz) < lotHalf && Math.abs(x) < HALF && Math.abs(z) < HALF ? 0.21 : 0;
 }
 
-function setTRS(mesh: THREE.InstancedMesh, i: number, x: number, y: number, z: number, yaw: number, sx = 1, sy = 1, sz = 1): void {
+export function setTRS(mesh: THREE.InstancedMesh, i: number, x: number, y: number, z: number, yaw: number, sx = 1, sy = 1, sz = 1): void {
   _q.setFromAxisAngle(_up, yaw);
   _m.compose(_p.set(x, y, z), _q, _s.set(sx, sy, sz));
   mesh.setMatrixAt(i, _m);
 }
 
-function instanced(ctx: ActorCtx, geo: THREE.BufferGeometry, mat: THREE.Material, count: number, shadow = true): THREE.InstancedMesh {
+export function instanced(ctx: ActorCtx, geo: THREE.BufferGeometry, mat: THREE.Material, count: number, shadow = true): THREE.InstancedMesh {
   ctx.disposer.track(geo);
   const mesh = new THREE.InstancedMesh(geo, mat, count);
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -132,37 +137,55 @@ function vehicleGeos(kind: Theme['vehicle']): { body: THREE.BufferGeometry; deta
 }
 
 // ── Circulation ──────────────────────────────────────────────────────────────────────────────────
-interface Lane {
+export interface Lane {
   axis: 'x' | 'z';
   line: number;
   off: number;
   dir: 1 | -1;
 }
 
+export type Bounds = { x0: number; x1: number; z0: number; z1: number };
+export const defaultBounds = (): Bounds => ({ x0: -(HALF + 10), x1: HALF + 10, z0: -(HALF + 10), z1: HALF + 10 });
+
+/** Voies carrossables d'une époque : seules les rues comprises dans `bounds` (pas d'asphalte sur l'eau ni sur les champs). */
+export function makeLanes(theme: Theme): { lanes: Lane[]; bounds: Bounds } {
+  const bounds = theme.bounds ?? defaultBounds();
+  const lanes: Lane[] = [];
+  for (const line of ROAD_LINES) {
+    for (const axis of ['x', 'z'] as const) {
+      const [lo, hi] = axis === 'x' ? [bounds.z0, bounds.z1] : [bounds.x0, bounds.x1];
+      if (line < lo || line > hi) continue;
+      lanes.push({ axis, line, off: 1.35, dir: 1 });
+      lanes.push({ axis, line, off: -1.35, dir: -1 });
+    }
+  }
+  return { lanes, bounds };
+}
+
 export class Traffic implements Actor {
   private body: THREE.InstancedMesh;
   private detail: THREE.InstancedMesh;
-  private lanes: Lane[] = [];
+  private lanes: Lane[];
+  private bounds: Bounds;
   private lane: Int16Array;
   private pos: Float32Array;
   private speed: Float32Array;
   private n: number;
   private baseSpeed: number;
   private blockedLine: number | null;
+  private density: number;
 
   constructor(ctx: ActorCtx) {
     const kind = ctx.theme.vehicle;
     const g = vehicleGeos(kind);
     this.n = kind === 'cart' ? 22 : 46;
     this.baseSpeed = kind === 'cart' ? 1.6 : kind === 'oldcar' ? 4.2 : 6.2;
+    this.density = ctx.theme.traffic ?? 1;
     this.body = instanced(ctx, g.body, ctx.vc, this.n);
     this.detail = instanced(ctx, g.detail, ctx.vc, this.n);
-    for (const line of ROAD_LINES) {
-      for (const axis of ['x', 'z'] as const) {
-        this.lanes.push({ axis, line, off: 1.35, dir: 1 });
-        this.lanes.push({ axis, line, off: -1.35, dir: -1 });
-      }
-    }
+    const ml = makeLanes(ctx.theme);
+    this.lanes = ml.lanes;
+    this.bounds = ml.bounds;
     // Rues devant la banque (z = −10) : réservées aux tracteurs au N4.
     this.blockedLine = ctx.theme.id === 'us' ? -PITCH / 2 : null;
     const rnd = prng(42);
@@ -180,8 +203,10 @@ export class Traffic implements Actor {
   }
 
   update(dt: number, f: FrameInput): void {
-    const shown = Math.round(this.n * (0.5 + 0.5 * f.signals.constructionActivity) * f.quality);
-    const span = HALF + 10;
+    const shown = Math.round(this.n * this.density * (0.5 + 0.5 * activityOf(f)) * f.quality);
+    // économie gelée : le trafic ralentit avec le gel (déflation, trappe à liquidité)
+    const slow = 1 - 0.75 * f.frost;
+    const b = this.bounds;
     for (let i = 0; i < this.n; i++) {
       const L = this.lanes[this.lane[i] ?? 0];
       if (!L || i >= shown || (f.cues.tractors && this.blockedLine !== null && L.axis === 'x' && L.line === this.blockedLine)) {
@@ -189,9 +214,10 @@ export class Traffic implements Actor {
         this.detail.setMatrixAt(i, HIDDEN);
         continue;
       }
-      let p = (this.pos[i] ?? 0) + L.dir * (this.speed[i] ?? 0) * dt;
-      if (p > span) p = -span;
-      if (p < -span) p = span;
+      const [lo, hi] = L.axis === 'x' ? [b.x0, b.x1] : [b.z0, b.z1];
+      let p = (this.pos[i] ?? 0) + L.dir * (this.speed[i] ?? 0) * dt * slow;
+      if (p > hi) p = lo;
+      if (p < lo) p = hi;
       this.pos[i] = p;
       const x = L.axis === 'x' ? p : L.line + L.off;
       const z = L.axis === 'x' ? L.line + L.off : p;
@@ -306,7 +332,8 @@ export class Crowd implements Actor {
   update(dt: number, f: FrameInput): void {
     const out = this.ctx.out;
     const sig = f.signals;
-    const nProtest = Math.round(sig.protestLevel * CROWD * 0.9);
+    const lvl = this.ctx.theme.protestBy === 'claims' ? f.cues.claims : sig.protestLevel;
+    const nProtest = Math.round(lvl * CROWD * 0.9);
     const nQueue = Math.min(CROWD - nProtest, Math.round(sig.shortageLevel * 14));
     const pz = out.plaza;
     const walkersShown = Math.round(WALKERS * f.quality);
@@ -468,7 +495,7 @@ export class Snow implements Actor {
   }
 
   update(dt: number, f: FrameInput): void {
-    const n = Math.round(FLAKES * f.signals.frostLevel * f.quality);
+    const n = Math.round(FLAKES * f.frost * f.quality);
     this.mesh.visible = n > 0;
     if (n === 0) return;
     for (let i = 0; i < FLAKES; i++) {
@@ -539,7 +566,7 @@ export class Cranes implements Actor {
   private angle = 0.6;
 
   constructor(ctx: ActorCtx) {
-    const yellow = '#f2c230';
+    const yellow = ctx.theme.craneColor ?? '#f2c230';
     for (const cr of ctx.out.cranes) {
       const mast = new GeoBuilder();
       mast.box(0, 0.2, 0, 2.2, 0.6, 2.2, '#8a8f98');
@@ -586,7 +613,8 @@ export class Cranes implements Actor {
 
   update(dt: number, f: FrameInput): void {
     // arrêtée quand l'activité est faible (chômage ↑), plus rapide quand elle est forte
-    const a = f.signals.constructionActivity;
+    // et figée par le gel (économie gelée, trappe à liquidité)
+    const a = activityOf(f) * (1 - f.frost);
     const target = a < 0.3 ? 0 : (a - 0.25) * 0.55;
     this.speed += (target - this.speed) * Math.min(1, dt * 1.5);
     this.angle += this.speed * dt;
