@@ -1,6 +1,9 @@
-// Alertes (2 maximum, libellés courts) + coach du tutoriel de Rome (3 étapes, 3 mots).
+// Alertes flottantes à gauche (2 maximum, libellés courts, bord coloré rouge/jaune, fermables)
+// + coach du tutoriel de Rome (3 étapes, 3 mots). Une alerte fermée réapparaît si elle disparaît puis revient.
 
+import { useEffect, useState } from 'react';
 import type { GameState } from '../engine';
+import { Icon } from './Icon';
 
 interface Props {
   game: GameState;
@@ -17,19 +20,42 @@ function coach(game: GameState, frozeOnce: boolean): string | null {
 
 export function AlertsPanel({ game, frozeOnce }: Props) {
   const step = coach(game, frozeOnce);
+  const [closed, setClosed] = useState<string[]>([]);
+  const codes = game.alerts.map((a) => a.code).join('|');
+  // Oublie les alertes fermées qui ne sont plus actives (elles pourront réapparaître).
+  useEffect(() => {
+    setClosed((c) => {
+      const next = c.filter((code) => game.alerts.some((a) => a.code === code));
+      return next.length === c.length ? c : next;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [codes]);
+  const shown = game.alerts.filter((a) => !closed.includes(a.code)).slice(0, step ? 1 : 2);
   return (
     <div className="alerts" aria-live="polite">
       {step && (
         <div className="alert coach" role="status">
-          <span aria-hidden="true">🎓</span> {step}
+          <span className="alert-icon" aria-hidden="true">
+            🎓
+          </span>
+          <span className="alert-text">
+            <b>Tuto</b>
+            {step}
+          </span>
         </div>
       )}
-      {game.alerts.map((a) => (
+      {shown.map((a) => (
         <div key={a.code} className={`alert ${a.severity}`} role="alert">
           <span className="alert-icon" aria-hidden="true">
-            {a.severity === 'critical' ? '⛔' : '⚠️'}
+            <Icon name="alert" size={22} />
           </span>
-          {a.label}
+          <span className="alert-text">
+            <b>{a.severity === 'critical' ? 'Alerte' : 'Attention'}</b>
+            {a.label}
+          </span>
+          <button className="alert-close" onClick={() => setClosed((c) => [...c, a.code])} aria-label={`Fermer l’alerte : ${a.label}`}>
+            <Icon name="close" size={16} />
+          </button>
         </div>
       ))}
     </div>

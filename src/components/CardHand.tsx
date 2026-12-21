@@ -5,6 +5,7 @@ import type { CardId, GameState } from '../engine';
 import { GLOBAL } from '../engine';
 import { cardTip } from '../game/levers';
 import type { Msg } from '../game/useGame';
+import { Icon } from './Icon';
 import { Tip } from './Tip';
 
 function Ring({ frac, cls }: { frac: number; cls?: string }) {
@@ -24,6 +25,9 @@ export function CardHand({ game, dispatch }: { game: GameState; dispatch: (m: Ms
   const tiles: CardId[] = hand;
   return (
     <div className="hand card" role="group" aria-label="Cartes sorts">
+      <div className="card-head">
+        <Icon name="cards" size={16} /> Cartes « sorts »
+      </div>
       <div className="slots" aria-label={`${active.length} emplacement(s) actif(s) sur ${slots}`}>
         {Array.from({ length: slots }, (_, i) => {
           const a = active[i];

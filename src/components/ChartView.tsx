@@ -24,7 +24,8 @@ export function ChartView({ chart }: { chart: RebirthChart }) {
   const sx = scale([x0, x1 > x0 ? x1 : x0 + 1], [M.l, W - M.r]);
   const sy = scale([rawLo - pad, rawHi + pad], [H - M.b, M.t]);
   const yt = ticks(rawLo - pad, rawHi + pad, 4);
-  const xt = ticks(x0, x1, 4);
+  // Années entières uniquement (évite « 1946 1946 1947… » quand le pas est d'une demi-année).
+  const xt = [...new Set(ticks(x0, x1, 4).map((v) => Math.round(v)))].filter((v) => v >= x0 - 0.01 && v <= x1 + 0.01);
   const pointMarkers = chart.markers.filter((m): m is Marker & { x: number; y: number } => m.kind === 'point' && m.x !== undefined && m.y !== undefined);
 
   return (
@@ -41,7 +42,7 @@ export function ChartView({ chart }: { chart: RebirthChart }) {
         ))}
         {xt.map((v) => (
           <text key={`x${v}`} x={sx(v)} y={H - 8} className="tick" textAnchor="middle">
-            {Math.round(v)}
+            {v}
           </text>
         ))}
         {chart.markers.map((m, i) =>

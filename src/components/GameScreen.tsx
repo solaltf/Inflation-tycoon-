@@ -1,7 +1,7 @@
 // Écran de jeu : assemble HUD, scène centrale, panneau droit, leviers, cartes, quiz et écrans de fin.
 // Aucune formule économique ici : tout vient du moteur (src/engine/) via useGame.
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { Difficulty, GameState, LevelId } from '../engine';
 import { useCompact } from '../game/hooks';
@@ -16,9 +16,13 @@ import { LeverBar } from './LeverBar';
 import { France1945Chart, GermanyChart, RomeChart } from './MiniCharts';
 import { PhillipsPanel } from './PhillipsPanel';
 import { QuizCard } from './QuizCard';
-import { SceneViewport } from './SceneViewport';
+import { RebirthCard } from './RebirthCard';
+import { sceneCuesOf } from '../scene/mappings';
 import { DefeatScreen, RebirthScreen } from './Screens';
 import { Toasts } from './Toasts';
+
+// Three.js (≈ 600 ko) n'est chargé qu'à l'entrée en partie : l'accueil reste léger.
+const SceneViewport = lazy(() => import('./SceneViewport').then((m) => ({ default: m.SceneViewport })));
 
 interface Props {
   level: LevelId;
@@ -29,7 +33,7 @@ interface Props {
   onVictory: (game: GameState) => void;
 }
 
-type Drawer = 'levers' | 'panel' | null;
+type Drawer = 'levers' | 'panel' | 'cards' | null;
 
 /** Publie la position d'un bord de la barre haute / basse en variable CSS sur `.game` (scène et tiroirs s'y calent). */
 function useCssEdge(ref: React.RefObject<HTMLElement | null>, root: React.RefObject<HTMLElement | null>, name: string, edge: 'top' | 'bottom'): void {
@@ -81,26 +85,34 @@ export function GameScreen({ level, difficulty, onExit, onRetry, onNext, onVicto
   const over = g.outcome.status !== 'playing';
   const panel =
     meta.panel === 'phillips' ? <PhillipsPanel game={g} meta={meta} dispatch={dispatch} /> : meta.panel === 'rome' ? <RomeChart game={g} /> : meta.panel === 'germany' ? <GermanyChart game={g} /> : <France1945Chart game={g} />;
+  const cues = useMemo(() => sceneCuesOf(g), [g]);
   const hasCards = g.cards.hand.length > 0 || g.cards.active.length > 0;
   const style = { '--tint': meta.tint } as CSSProperties;
 
   return (
     <div ref={root} className={`game${compact ? ' compact' : ''}`} style={style} data-level={level}>
-      <SceneViewport levelId={level} signals={g.visualSignals} paused={!ui.playing} priceIndex={Math.exp(g.macro.logP)} />
+      <Suspense fallback={<div className="scene" aria-hidden />}>
+        <SceneViewport levelId={level} signals={g.visualSignals} paused={!ui.playing} priceIndex={Math.exp(g.macro.logP)} cues={cues} />
+      </Suspense>
 
       <div className="hud">
         <div ref={top} className="hud-top">
           <DateBand ui={ui} meta={meta} dispatch={dispatch} onMenu={onExit} />
-          <KpiBar game={g} compact={compact} />
+          <KpiBar game={g} compact={compact} meta={meta} />
         </div>
         <div className="hud-left">
           <AlertsPanel game={g} frozeOnce={ui.frozeOnce} />
         </div>
-        {!compact && <aside className="hud-right">{panel}</aside>}
+        {!compact && (
+          <aside className="hud-right">
+            {panel}
+            <CardHand game={g} dispatch={dispatch} />
+            <RebirthCard game={g} />
+          </aside>
+        )}
         {!compact && (
           <div ref={bottom} className="hud-bottom">
             <LeverBar game={g} dispatch={dispatch} />
-            <CardHand game={g} dispatch={dispatch} />
           </div>
         )}
       </div>
@@ -112,6 +124,13 @@ export function GameScreen({ level, difficulty, onExit, onRetry, onNext, onVicto
               ✕
             </button>
             {panel}
+            <RebirthCard game={g} />
+          </aside>
+          <aside className={`drawer drawer-bottom drawer-cards${drawer === 'cards' ? ' open' : ''}`} aria-hidden={drawer !== 'cards'} inert={drawer !== 'cards'}>
+            <button className="btn btn-icon drawer-close" onClick={() => setDrawer(null)} aria-label="Fermer les cartes">
+              ✕
+            </button>
+            <CardHand game={g} dispatch={dispatch} />
           </aside>
           <aside className={`drawer drawer-bottom${drawer === 'levers' ? ' open' : ''}`} aria-hidden={drawer !== 'levers'} inert={drawer !== 'levers'}>
             <button className="btn btn-icon drawer-close" onClick={() => setDrawer(null)} aria-label="Fermer les leviers">
@@ -120,13 +139,15 @@ export function GameScreen({ level, difficulty, onExit, onRetry, onNext, onVicto
             <LeverBar game={g} dispatch={dispatch} />
           </aside>
           <div ref={bottom} className="dock">
-            {hasCards && <CardHand game={g} dispatch={dispatch} />}
             <div className="dock-row">
               <button className="btn dock-btn" aria-expanded={drawer === 'levers'} onClick={() => setDrawer((d) => (d === 'levers' ? null : 'levers'))}>
                 🎛️ Leviers
               </button>
               <button className="btn dock-btn" aria-expanded={drawer === 'panel'} onClick={() => setDrawer((d) => (d === 'panel' ? null : 'panel'))}>
                 {meta.hasPhillips ? '📈 Phillips' : '📊 Graphique'}
+              </button>
+              <button className="btn dock-btn" aria-expanded={drawer === 'cards'} onClick={() => setDrawer((d) => (d === 'cards' ? null : 'cards'))} aria-label={`Cartes sorts : ${g.cards.hand.length} en main`}>
+                🃏 Cartes{hasCards && <span className="count">{g.cards.hand.length + g.cards.active.length}</span>}
               </button>
             </div>
           </div>

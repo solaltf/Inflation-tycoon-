@@ -3,9 +3,13 @@
 import { useState } from 'react';
 import { getLevel } from '../engine';
 import type { GameState, LeverDef, LeverGroup } from '../engine';
-import { GROUP_ICON, GROUP_LABEL, GROUP_ORDER, availableLabel, formatLever, isLeverOpen, leverEntry } from '../game/levers';
+import { GROUP_LABEL, GROUP_ORDER, availableLabel, formatLever, isLeverOpen, leverEntry } from '../game/levers';
 import type { Msg } from '../game/useGame';
+import { Icon } from './Icon';
+import type { IconName } from './Icon';
 import { Tip } from './Tip';
+
+const GROUP_SVG: Record<string, IconName> = { monetaire: 'bank', budgetaire: 'budget', travail: 'worker', structurel: 'tools' };
 
 interface Props {
   game: GameState;
@@ -82,9 +86,12 @@ export function LeverBar({ game, dispatch }: Props) {
   return (
     <div className="levers card" role="group" aria-label="Leviers de politique économique">
       {groups.map(({ g, items }) => (
-        <section key={g} className="lever-group" aria-label={GROUP_LABEL[g]}>
+        <section key={g} className={`lever-group g-${g}`} aria-label={GROUP_LABEL[g]}>
           <h3>
-            <span aria-hidden="true">{GROUP_ICON[g]}</span> {GROUP_LABEL[g]}
+            <span className="group-icon">
+              <Icon name={GROUP_SVG[g] ?? 'tools'} size={18} />
+            </span>
+            {GROUP_LABEL[g]}
           </h3>
           {items.map((d) => (
             <Lever key={d.id} game={game} def={d} dispatch={dispatch} onFatal={setConfirm} />

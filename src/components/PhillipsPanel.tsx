@@ -7,6 +7,7 @@ import { nf, pct } from '../game/format';
 import { useTweenArray } from '../game/hooks';
 import type { LevelMeta } from '../game/levelMeta';
 import type { Msg } from '../game/useGame';
+import { Icon } from './Icon';
 import { Tip } from './Tip';
 import { line, scale, ticks } from './svg';
 
@@ -69,23 +70,31 @@ export function PhillipsPanel({ game, meta, dispatch }: { game: GameState; meta:
   const piEy = sy(game.macro.piE);
 
   const badge = MODE_BADGE[v.mode] ?? 'Phillips';
+  // Marqueur NAIRU : point de la courbe de court terme à l'abscisse u* (interpolation de la courbe affichée).
+  let nairuPi: number | null = null;
+  for (let k = 0; k + 1 < pts.length; k++) {
+    const a = pts[k];
+    const b = pts[k + 1];
+    if (a && b && (a.u - v.longRunU) * (b.u - v.longRunU) <= 0 && b.u !== a.u) {
+      nairuPi = a.pi + ((b.pi - a.pi) * (v.longRunU - a.u)) / (b.u - a.u);
+      break;
+    }
+  }
   const uTicks = ticks(uLo, uHi, 4);
   const pTicks = ticks(pLo, pHi, 4);
 
   return (
     <div className="phillips card">
-      <header className="panel-head">
-        <Tip text={MODE_TIP[v.mode] ?? ''} tapToggle>
-          <button className="badge badge-strong">{badge}</button>
-        </Tip>
-        {game.difficulty !== 'normal' && (
-          <Tip text="Mode difficile : anticipations rationnelles, seules les surprises agissent (Lucas 1972)." tapToggle>
-            <button className="badge badge-hard">🧠 Lucas{game.difficulty === 'lucasShocks' ? ' + chocs' : ''}</button>
-          </Tip>
-        )}
-      </header>
+      <div className="card-head">
+        <Icon name="chart" size={16} /> Courbe de Phillips
+      </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="phillips-svg" role="img" aria-label={`Courbe de Phillips : chômage ${pct(game.macro.u)}, inflation ${pct(game.macro.pi12)}`}>
         <defs>
+          <radialGradient id="player-glow">
+            <stop offset="0%" stopColor="#ff7a45" stopOpacity="0.75" />
+            <stop offset="55%" stopColor="#ffb08a" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#ffd8c4" stopOpacity="0" />
+          </radialGradient>
           <clipPath id="plot">
             <rect x={M.l} y={M.t} width={W - M.l - M.r} height={H - M.t - M.b} />
           </clipPath>
@@ -125,14 +134,19 @@ export function PhillipsPanel({ game, meta, dispatch }: { game: GameState; meta:
           {/* court terme */}
           {lucas ? <line x1={sx(v.longRunU)} x2={sx(v.longRunU)} y1={M.t} y2={H - M.b} className="shortrun lucas" /> : <path d={curvePath} className="shortrun" />}
           {/* joueur */}
+          {nairuPi !== null && !lucas && <circle cx={sx(v.longRunU)} cy={sy(nairuPi)} r="5.5" className="nairu-dot" />}
+          <circle cx={sx(player.u)} cy={sy(player.pi)} r="22" fill="url(#player-glow)" className="player-glow" />
           <circle cx={sx(player.u)} cy={sy(player.pi)} r="11" className="player-halo" />
-          <circle cx={sx(player.u)} cy={sy(player.pi)} r="5.5" className="player" />
+          <circle cx={sx(player.u)} cy={sy(player.pi)} r="6.5" className="player" />
         </g>
-        <text x={Math.min(sx(v.longRunU) + 3, W - 44)} y={M.t + 9} className="lbl">
-          NAIRU
-        </text>
+        <g transform={`translate(${Math.min(sx(v.longRunU) + 4, W - 46)} ${M.t + 2})`}>
+          <rect width="40" height="14" rx="7" className="nairu-pill" />
+          <text x="20" y="10.5" className="lbl nairu-lbl" textAnchor="middle">
+            NAIRU
+          </text>
+        </g>
         {v.nawru !== null && (
-          <text x={Math.min(sx(v.nawru) + 3, W - 44)} y={M.t + 20} className="lbl nawru-lbl">
+          <text x={Math.min(sx(v.nawru) + 3, W - 44)} y={M.t + 28} className="lbl nawru-lbl">
             NAWRU
           </text>
         )}
@@ -147,6 +161,16 @@ export function PhillipsPanel({ game, meta, dispatch }: { game: GameState; meta:
         <span className="lg lg-long">long terme</span>
         <span className="lg lg-player">toi</span>
       </div>
+      <footer className="panel-foot">
+        <Tip text={MODE_TIP[v.mode] ?? ''} tapToggle>
+          <button className="badge badge-strong">{badge}</button>
+        </Tip>
+        {game.difficulty !== 'normal' && (
+          <Tip text="Mode difficile : anticipations rationnelles, seules les surprises agissent (Lucas 1972)." tapToggle>
+            <button className="badge badge-hard">🧠 Lucas{game.difficulty === 'lucasShocks' ? ' + chocs' : ''}</button>
+          </Tip>
+        )}
+      </footer>
       {geerolf && !lucas && (
         <div className="geerolf" role="group" aria-label="Geerolf">
           {canSwitchRegime && (
