@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+.DS_Store
+
+# Supports de cours du professeur : ne jamais publier
+*.pdf
+docs/sources/

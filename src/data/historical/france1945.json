@@ -1,0 +1,82 @@
+{
+  "level": "france1945",
+  "title": "France 1945 — exemple de Keynes (trajectoire théorique du cours)",
+  "source_files": [
+    "docs/cours-inflation.md",
+    "docs/cours-phillips.md"
+  ],
+  "points": [
+    {
+      "date": null,
+      "label": "Revenus Y",
+      "value": 6000,
+      "unit": "milliards",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.1.2]"
+    },
+    {
+      "date": null,
+      "label": "Achats de l'État G",
+      "value": 2750,
+      "unit": "milliards",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.1.2]"
+    },
+    {
+      "date": null,
+      "label": "Impôts T",
+      "value": 1400,
+      "unit": "milliards",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.1.2]"
+    },
+    {
+      "date": null,
+      "label": "Épargne S",
+      "value": 700,
+      "unit": "milliards",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.1.2]"
+    },
+    {
+      "date": null,
+      "label": "Offre civile O",
+      "value": 3250,
+      "unit": "milliards",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.1.2]"
+    },
+    {
+      "date": null,
+      "label": "Demande D",
+      "value": 3900,
+      "unit": "milliards",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.1.2]"
+    },
+    {
+      "date": null,
+      "label": "Écart D − O",
+      "value": 650,
+      "unit": "milliards",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.1.2] ; errata n°6"
+    },
+    {
+      "date": null,
+      "label": "Hausse des prix si tout passe par les prix",
+      "value": 0.2,
+      "unit": "fraction",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.1.2]"
+    },
+    {
+      "date": null,
+      "label": "Canal salaire-consommation (Marczewski 1977) : pratiquement la moitié de l'écart",
+      "value": 0.5,
+      "unit": "fraction",
+      "source": "cours",
+      "ref": "cours-inflation §3.1"
+    }
+  ]
+}

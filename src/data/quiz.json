@@ -1,0 +1,1692 @@
+{
+  "_comment": "Banque finale (étape 5) : 75 questions « Conseil de crise », toutes issues de docs/cours-inflation.md et docs/cours-phillips.md. `levels` = niveaux où la question peut être tirée ; `scope` = niveau (propre à un niveau) ou cross (transverse).",
+  "questions": [
+    {
+      "id": "rome-1",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "rome"
+      ],
+      "topics": [
+        "defiance",
+        "fuite_monnaie"
+      ],
+      "q": "De quoi est faite la « mauvaise monnaie » du IIIe siècle ?",
+      "choices": [
+        "Or et argent massifs",
+        "Cuivre, étain, plomb",
+        "Sel et blé"
+      ],
+      "answer": 1,
+      "feedback": "IIIe s. : l'or et l'argent se raréfient, crise métallique, fuite devant la monnaie ; on frappe cuivre, étain, plomb.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.1.1]"
+    },
+    {
+      "id": "rome-2",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "rome"
+      ],
+      "topics": [
+        "penurie",
+        "penurie_legere"
+      ],
+      "q": "Dioclétien, 301 : quelle mesure contre la hausse des prix ?",
+      "choices": [
+        "Réforme monétaire or et argent",
+        "Hausse des taux d'intérêt",
+        "Édit du maximum (peine de mort)"
+      ],
+      "answer": 2,
+      "feedback": "301 : Dioclétien impose l'édit du maximum, peine de mort pour les hausses abusives ; la réforme or-argent viendra avec Constantin.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.1.1]"
+    },
+    {
+      "id": "rome-3",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "rome"
+      ],
+      "topics": [
+        "penurie",
+        "penurie_legere"
+      ],
+      "q": "Bloquer les prix « quel que soit le marché » : verdict ?",
+      "choices": [
+        "Une fausse bonne idée",
+        "La solution durable",
+        "Neutre pour la production"
+      ],
+      "answer": 0,
+      "feedback": "Vranceanu & Guyot (2021) : fausse bonne idée, pénuries et production freinée. Dioclétien l'avait tenté en 301.",
+      "source": "cours",
+      "ref": "cours-inflation §4.5 ; §2.1 [D §1.1.1.1]"
+    },
+    {
+      "id": "rome-4",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "rome"
+      ],
+      "topics": [
+        "defiance"
+      ],
+      "q": "Que fait Constantin (306-337) pour rétablir la confiance ?",
+      "choices": [
+        "Un second édit du maximum",
+        "Nouvelles espèces or et argent",
+        "Plus de cuivre dans les pièces"
+      ],
+      "answer": 1,
+      "feedback": "Constantin (306-337) : réforme monétaire, espèces or et argent. La « mauvaise monnaie » était en cuivre, étain, plomb.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.1.1]"
+    },
+    {
+      "id": "rome-5",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "rome"
+      ],
+      "topics": [
+        "defiance",
+        "fuite_monnaie"
+      ],
+      "q": "Pourquoi l'or et l'argent manquent-ils au IIIe siècle ?",
+      "choices": [
+        "Constantin les confisque",
+        "Les rentiers les thésaurisent",
+        "Trop chers pour la production (luxe, guerre)"
+      ],
+      "answer": 2,
+      "feedback": "IIIe s. : la production ne permet pas d'acheter le métal précieux pour le luxe lointain et l'effort de guerre.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.1.1]"
+    },
+    {
+      "id": "germany-1",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "germany"
+      ],
+      "topics": [
+        "pop_basse",
+        "pop_faible"
+      ],
+      "q": "Quelle part des revenus de l'État absorbent les réparations ?",
+      "choices": [
+        "80 %",
+        "20 %",
+        "50 %"
+      ],
+      "answer": 0,
+      "feedback": "Bresciani-Turroni (1937) : les réparations représentent 80 % des revenus de l'État allemand.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.3]"
+    },
+    {
+      "id": "germany-2",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "germany"
+      ],
+      "topics": [
+        "inflation",
+        "hyperinflation"
+      ],
+      "q": "Qu'est-ce qui stoppe la hausse des prix début 1924 ?",
+      "choices": [
+        "Un édit du maximum",
+        "Plan Dawes + Rentenmark gagé",
+        "Une hausse des salaires"
+      ],
+      "answer": 1,
+      "feedback": "Plans Dawes et Rentenmark « gagé fictivement » : les prix baissent début 1924 ; Reichsmark-or en août 1924.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.3]"
+    },
+    {
+      "id": "germany-3",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "germany"
+      ],
+      "topics": [
+        "fuite_monnaie",
+        "troc"
+      ],
+      "q": "Août 1924 : quelle monnaie remplace le Rentenmark ?",
+      "choices": [
+        "Un nouveau papier-monnaie",
+        "Le mark d'avant-guerre",
+        "Le Reichsmark gagé sur l'or"
+      ],
+      "answer": 2,
+      "feedback": "Août 1924 : le Reichsmark gagé sur l'or remplace le Rentenmark, la confiance revient ; 1924-1929 : prospérité.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.3]"
+    },
+    {
+      "id": "germany-4",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "germany"
+      ],
+      "topics": [
+        "hyperinflation",
+        "flambee"
+      ],
+      "q": "Nov. 1923 : combien de marks pour 1 $ ?",
+      "choices": [
+        "4 200 milliards de marks",
+        "60 marks",
+        "4,2 marks"
+      ],
+      "answer": 0,
+      "feedback": "Bezbakh : 1 $ = 4 200 milliards de marks en nov. 1923, contre 60 en 1921 et 4,2 en 1914.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.3 ; §3.1.2.4]"
+    },
+    {
+      "id": "germany-5",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "germany"
+      ],
+      "topics": [
+        "pop_basse",
+        "fuite_monnaie"
+      ],
+      "q": "Pourquoi les autorités « laissent filer » l'inflation ?",
+      "choices": [
+        "Protéger les rentiers",
+        "Prouver que les réparations sont insupportables",
+        "Financer la reconstruction industrielle"
+      ],
+      "answer": 1,
+      "feedback": "Les autorités laissent filer l'inflation pour prouver l'insoutenabilité des réparations ; elle favorise les actifs contre les rentiers.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.3]"
+    },
+    {
+      "id": "france1945-1",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "france1945"
+      ],
+      "topics": [
+        "inflation",
+        "ecart"
+      ],
+      "q": "Y = 6 000, G = 2 750, T = 1 400, S = 700. Écart D − O ?",
+      "choices": [
+        "3 250",
+        "1 400",
+        "650"
+      ],
+      "answer": 2,
+      "feedback": "Keynes (1936) : O = 3 250, D = 3 900, D − O = 650 ⇒ Δp = 650 / 3 250 = +20 % si tout passe par les prix.",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.1.2]"
+    },
+    {
+      "id": "france1945-2",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "france1945"
+      ],
+      "topics": [
+        "pop_basse",
+        "pop_faible",
+        "spirale"
+      ],
+      "q": "Part de l'écart expliquée par le canal salaire-consommation ?",
+      "choices": [
+        "Pratiquement la moitié",
+        "Environ un dixième",
+        "La totalité"
+      ],
+      "answer": 0,
+      "feedback": "Marczewski (1977) : les rémunérations précèdent la production et se changent aussitôt en consommation.",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.1.2]"
+    },
+    {
+      "id": "france1945-3",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "france1945"
+      ],
+      "topics": [
+        "ecart",
+        "inflation"
+      ],
+      "q": "Écart de 650 pour une offre civile de 3 250 : hausse des prix ?",
+      "choices": [
+        "+17 %",
+        "+20 %",
+        "+11 %"
+      ],
+      "answer": 1,
+      "feedback": "Keynes (1936) : Δp = (D − O) / O = 650 / 3 250 = 0,2, soit +20 %, si l'ajustement passe entièrement par les prix.",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.1.2]"
+    },
+    {
+      "id": "france1945-4",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "france1945"
+      ],
+      "topics": [
+        "ecart"
+      ],
+      "q": "Ajustement par les quantités (D ramenée à O) : effet sur les prix ?",
+      "choices": [
+        "Hausse de 20 %",
+        "Baisse des prix",
+        "Pas de hausse des prix"
+      ],
+      "answer": 2,
+      "feedback": "Keynes (1936) : si la quantité de monnaie permet d'ajuster D à O (ajustement par les quantités), les prix n'augmentent pas.",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.1.2]"
+    },
+    {
+      "id": "france1945-5",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "france1945"
+      ],
+      "topics": [
+        "penurie",
+        "penurie_legere"
+      ],
+      "q": "Après la 2de guerre mondiale, pourquoi les prix montent-ils ?",
+      "choices": [
+        "Offre en chute (destructions, tribut)",
+        "Demande en chute",
+        "Étalon-or rétabli"
+      ],
+      "answer": 0,
+      "feedback": "2de guerre mondiale = pénurie = inflation : offre ↓ (destructions, tribut à l'Allemagne nazie), ressources affectées à la reconstruction.",
+      "source": "cours",
+      "ref": "cours-inflation §2.2 [D §1.2]"
+    },
+    {
+      "id": "uk-1",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "uk"
+      ],
+      "topics": [
+        "chomage"
+      ],
+      "q": "Que relie la courbe de Phillips originale (1958) ?",
+      "choices": [
+        "Chômage et croissance du PIB",
+        "Chômage et salaires nominaux",
+        "Inflation et masse monétaire"
+      ],
+      "answer": 1,
+      "feedback": "Phillips (1958), R.-U. 1861-1957 : plus le chômage est élevé, plus les salaires nominaux progressent lentement.",
+      "source": "cours",
+      "ref": "cours-phillips §1.1"
+    },
+    {
+      "id": "uk-2",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "uk"
+      ],
+      "topics": [
+        "spirale",
+        "inflation"
+      ],
+      "q": "Salaires + 2,6 % = productivité (chômage 3,5 %) : et l'inflation ?",
+      "choices": [
+        "Elle s'emballe",
+        "Elle devient négative",
+        "Pas d'inflation : coûts inchangés"
+      ],
+      "answer": 2,
+      "feedback": "Samuelson & Solow, Lipsey (1960) : salaires = productivité ⇒ coûts inchangés ; au-delà, l'inflation accélère.",
+      "source": "cours",
+      "ref": "cours-phillips §1.2"
+    },
+    {
+      "id": "uk-3",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "uk"
+      ],
+      "topics": [
+        "chomage"
+      ],
+      "q": "NAIRU : chômage tel que… ?",
+      "choices": [
+        "L'inflation n'accélère pas",
+        "Les salaires n'augmentent pas",
+        "Tout le monde est employé"
+      ],
+      "answer": 0,
+      "feedback": "NAIRU : l'inflation n'accélère pas. NAWRU : ce sont les salaires qui n'augmentent pas.",
+      "source": "cours",
+      "ref": "cours-phillips §1.2"
+    },
+    {
+      "id": "uk-4",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "uk"
+      ],
+      "topics": [
+        "inflation"
+      ],
+      "q": "Que manquait-il chez Keynes, que Phillips (1958) apporte ?",
+      "choices": [
+        "Le lien entre monnaie et prix",
+        "Le lien entre chômage et salaires",
+        "Le lien entre épargne et investissement"
+      ],
+      "answer": 1,
+      "feedback": "Chez Keynes, rien ne relie le niveau de chômage au niveau des salaires : Phillips fournit ce « chaînon manquant ».",
+      "source": "cours",
+      "ref": "cours-phillips §1.2"
+    },
+    {
+      "id": "uk-5",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "uk"
+      ],
+      "topics": [
+        "inflation",
+        "chomage"
+      ],
+      "q": "Inflation élevée : que recommandent les néo-keynésiens ?",
+      "choices": [
+        "Relance budgétaire et monétaire",
+        "Un blocage des prix",
+        "Rigueur budgétaire et monétaire"
+      ],
+      "answer": 2,
+      "feedback": "Samuelson, Solow, Lipsey : inflation élevée ⇒ rigueur ⇒ demande ↓, inflation ↓ mais chômage ↑ (arbitrage à court terme).",
+      "source": "cours",
+      "ref": "cours-phillips §2.1"
+    },
+    {
+      "id": "us-1",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "us"
+      ],
+      "topics": [
+        "inflation"
+      ],
+      "q": "Quel est le but de Volcker (Fed, 1979) en relevant les taux ?",
+      "choices": [
+        "Agir sur les anticipations",
+        "Financer le déficit",
+        "Faire baisser le dollar"
+      ],
+      "answer": 0,
+      "feedback": "Volcker (Fed, 1979) : l'inflation est monétaire ; but : agir sur les anticipations par le canal du taux d'intérêt.",
+      "source": "cours",
+      "ref": "cours-inflation §4.3 [D §3.1.3.3]"
+    },
+    {
+      "id": "us-2",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "us"
+      ],
+      "topics": [
+        "chomage",
+        "pop_basse",
+        "pop_faible"
+      ],
+      "q": "Ratio de sacrifice de Volcker, en production ?",
+      "choices": [
+        "0,71",
+        "1,14",
+        "11"
+      ],
+      "answer": 1,
+      "feedback": "d'Arvisenet (2014) : 12,5 / 11 = 1,14 en production ; 7,8 / 11 = 0,71 en chômage.",
+      "source": "cours",
+      "ref": "cours-inflation §4.3 [D §3.1.3.3]"
+    },
+    {
+      "id": "us-3",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "us"
+      ],
+      "topics": [
+        "inflation"
+      ],
+      "q": "Volcker : de combien l'inflation recule-t-elle de 1980 à 1983 ?",
+      "choices": [
+        "10,7 % → 3,3 %",
+        "14,3 % → 8,5 %",
+        "14,3 % → 3,3 % (−11 points)"
+      ],
+      "answer": 2,
+      "feedback": "Volcker : 14,3 % (T1 1980) → 3,3 % (T4 1983), au prix de la récession 1982-83 (tracteurs devant la Fed).",
+      "source": "cours",
+      "ref": "cours-inflation §4.3 [D §3.1.3.3]"
+    },
+    {
+      "id": "us-4",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "us"
+      ],
+      "topics": [
+        "chomage"
+      ],
+      "q": "Phelps (1967), Friedman (1968) : à long terme, la courbe est…",
+      "choices": [
+        "Verticale, au chômage naturel",
+        "Décroissante : arbitrage durable",
+        "Croissante"
+      ],
+      "answer": 0,
+      "feedback": "Anticipations adaptatives : la relance ne réduit pas durablement le chômage ; retour au chômage naturel, avec plus d'inflation.",
+      "source": "cours",
+      "ref": "cours-phillips §2.2"
+    },
+    {
+      "id": "us-5",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "us"
+      ],
+      "topics": [
+        "chomage",
+        "inflation"
+      ],
+      "q": "Anticipations rationnelles (Lucas, 1972) : qu'est-ce qui déplace le chômage ?",
+      "choices": [
+        "Toute baisse de taux annoncée",
+        "Seulement les surprises",
+        "Les anticipations adaptatives"
+      ],
+      "answer": 1,
+      "feedback": "Lucas (1972, 1976) : sans surprise, le chômage ne réagit pas à la banque centrale ⇒ Phillips verticale même à court terme.",
+      "source": "cours",
+      "ref": "cours-phillips §2.2"
+    },
+    {
+      "id": "france1983-1",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "france1983"
+      ],
+      "topics": [
+        "solde",
+        "chomage"
+      ],
+      "q": "Dans le SME, comment gagner en compétitivité-prix ?",
+      "choices": [
+        "Dévaluation externe",
+        "Hausse de la masse monétaire",
+        "Dévaluation interne"
+      ],
+      "answer": 2,
+      "feedback": "Mauroy (1983) : SME ⇒ pas de dévaluation externe ⇒ dévaluation interne (désindexation, rigueur).",
+      "source": "cours",
+      "ref": "cours-inflation §4.3 [D §3.1.3.3]"
+    },
+    {
+      "id": "france1983-2",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "france1983"
+      ],
+      "topics": [
+        "boomerang"
+      ],
+      "q": "Effet boomerang de la désinflation compétitive ?",
+      "choices": [
+        "La dette des entreprises pèse plus lourd",
+        "Les salaires réels explosent",
+        "Le solde commercial s'améliore aussitôt"
+      ],
+      "answer": 0,
+      "feedback": "Mauroy (1983) : poids de la dette des entreprises en hausse ; le solde commercial ne s'améliore qu'à partir de 1991.",
+      "source": "cours",
+      "ref": "cours-inflation §4.3 [D §3.1.3.3]"
+    },
+    {
+      "id": "france1983-3",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "france1983"
+      ],
+      "topics": [
+        "solde"
+      ],
+      "q": "Geerolf (2021) : l'inflation provoque surtout…",
+      "choices": [
+        "Une dépréciation du taux de change réel",
+        "Une appréciation du taux de change réel",
+        "Une baisse du chômage naturel"
+      ],
+      "answer": 1,
+      "feedback": "Geerolf (2021, CEPII) : l'inflation déprécie le change nominal mais surtout apprécie le taux de change réel.",
+      "source": "cours",
+      "ref": "cours-phillips §3.2"
+    },
+    {
+      "id": "france1983-4",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "france1983"
+      ],
+      "topics": [
+        "solde",
+        "chomage"
+      ],
+      "q": "Ilzetzki, Reinhart & Rogoff (2019) : l'arbitrage devient…",
+      "choices": [
+        "Inflation / dette",
+        "Croissance / épargne",
+        "Chômage / compétitivité"
+      ],
+      "answer": 2,
+      "feedback": "QJE 2019 : la relance déforme la production vers les non-échangeables ; Nixon dévalue le dollar en 1971.",
+      "source": "cours",
+      "ref": "cours-phillips §3.2"
+    },
+    {
+      "id": "france1983-5",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "france1983"
+      ],
+      "topics": [
+        "solde"
+      ],
+      "q": "Balance commerciale française : quand redevient-elle excédentaire ?",
+      "choices": [
+        "En 1993",
+        "En 1985",
+        "En 2004"
+      ],
+      "answer": 0,
+      "feedback": "Min. de l'Économie (2017) : dégradation 1983-1991, redressement dès 1991, excédent en 1993, déficit à nouveau dès 2004.",
+      "source": "cours",
+      "ref": "cours-inflation §4.3"
+    },
+    {
+      "id": "japan-1",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "japan"
+      ],
+      "topics": [
+        "deflation"
+      ],
+      "q": "Prix en baisse, demande faible, récession : Good, Bad ou Ugly ?",
+      "choices": [
+        "Good",
+        "Bad",
+        "Ugly"
+      ],
+      "answer": 1,
+      "feedback": "Bordo & Filardo (2005) : Good = choc d'offre positif ; Bad = demande faible + récession ; Ugly = dépression.",
+      "source": "cours",
+      "ref": "cours-inflation §4.4"
+    },
+    {
+      "id": "japan-2",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "japan"
+      ],
+      "topics": [
+        "trappe"
+      ],
+      "q": "En trappe à liquidité, que font les agents de leur monnaie ?",
+      "choices": [
+        "Ils la dépensent",
+        "Ils la prêtent",
+        "Ils la thésaurisent"
+      ],
+      "answer": 2,
+      "feedback": "Keynes (1936) : sous un certain taux, préférence absolue pour la liquidité ⇒ la monnaie est thésaurisée.",
+      "source": "cours",
+      "ref": "cours-inflation §4.4 [D §3.2.3.1]"
+    },
+    {
+      "id": "japan-3",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "japan"
+      ],
+      "topics": [
+        "deflation",
+        "dette"
+      ],
+      "q": "Déflation par la dette (Fisher, Minsky) : la dette réelle…",
+      "choices": [
+        "Augmente quand les prix baissent",
+        "Diminue quand les prix baissent",
+        "Reste inchangée"
+      ],
+      "answer": 0,
+      "feedback": "Fisher (1933), Minsky (1982) : désendettement, ventes d'actifs, credit crunch ; la baisse des prix alourdit la dette réelle.",
+      "source": "cours",
+      "ref": "cours-inflation §4.4"
+    },
+    {
+      "id": "japan-4",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "japan"
+      ],
+      "topics": [
+        "deflation",
+        "trappe"
+      ],
+      "q": "Abenomics (2012) : pourquoi l'inflation ne remonte-t-elle pas ?",
+      "choices": [
+        "La base monétaire n'a pas augmenté",
+        "Les anticipations d'inflation ne changent pas",
+        "Les salaires réels explosent"
+      ],
+      "answer": 1,
+      "feedback": "Abenomics (2012) : QE, base monétaire ×3 (2010-2015), mais les anticipations d'inflation ne changent pas.",
+      "source": "cours",
+      "ref": "cours-inflation §4.4"
+    },
+    {
+      "id": "japan-5",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "japan"
+      ],
+      "topics": [
+        "deflation"
+      ],
+      "q": "Japon, 1998-2004 : combien d'années de baisse des prix d'affilée ?",
+      "choices": [
+        "3 années",
+        "12 années",
+        "7 années"
+      ],
+      "answer": 2,
+      "feedback": "Japon : 7 années consécutives de baisse du niveau des prix entre 1998 et 2004 ; déflation cumulée de 18 % entre 1997 et 2012.",
+      "source": "cours",
+      "ref": "cours-inflation §4.4"
+    },
+    {
+      "id": "eurozone-1",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "eurozone"
+      ],
+      "topics": [
+        "spread"
+      ],
+      "q": "Dilemme de la BCE face à des dettes hétérogènes ?",
+      "choices": [
+        "Monter les taux accroît les écarts de taux",
+        "Baisser les taux creuse le chômage",
+        "Les taux n'ont aucun effet"
+      ],
+      "answer": 0,
+      "feedback": "Monter les taux = accroître les écarts de taux entre pays ; les laisser = favoriser l'inflation (sept. 2023).",
+      "source": "cours",
+      "ref": "cours-inflation §4.5 [D §3.3.3.2]"
+    },
+    {
+      "id": "eurozone-2",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "eurozone"
+      ],
+      "topics": [
+        "inflation",
+        "recession",
+        "choc_offre"
+      ],
+      "q": "Face à un choc d'offre transitoire, que dit Lagarde ?",
+      "choices": [
+        "Relever vite les taux",
+        "Ne pas surréagir",
+        "Bloquer les prix"
+      ],
+      "answer": 1,
+      "feedback": "Lagarde : ne pas surréagir aux chocs d'offre transitoires ; n'agir que si l'inflation durable gagne la sous-jacente.",
+      "source": "cours",
+      "ref": "cours-inflation §2.3 [D §1.3.2.1]"
+    },
+    {
+      "id": "eurozone-3",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "eurozone"
+      ],
+      "topics": [
+        "deflation",
+        "inflation"
+      ],
+      "q": "« Lowflation » européenne (FMI, 2014) : de quoi parle-t-on ?",
+      "choices": [
+        "Une baisse générale des prix",
+        "Une inflation durablement supérieure à 4 %",
+        "Inflation toujours sous la cible, sans déflation"
+      ],
+      "answer": 2,
+      "feedback": "FMI (2014) : pas de déflation, mais une inflation sous la cible ⇒ poids de la dette ↑, taux réel ↑, chômage ↑.",
+      "source": "cours",
+      "ref": "cours-inflation §2.3 [D §1.3]"
+    },
+    {
+      "id": "eurozone-4",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "eurozone"
+      ],
+      "topics": [
+        "spread",
+        "trappe"
+      ],
+      "q": "LTRO : quel prêt la BCE accorde-t-elle aux banques ?",
+      "choices": [
+        "À 3 ans, au lieu de 3 mois",
+        "À 3 mois, au lieu de 3 ans",
+        "Un achat ferme de titres publics"
+      ],
+      "answer": 0,
+      "feedback": "LTRO : prêts à 3 ans au lieu de 3 mois, 1 100 Mds€ distribués en 2011-2012. Le QE, lui, achète fermement des titres.",
+      "source": "cours",
+      "ref": "cours-inflation §4.4"
+    },
+    {
+      "id": "eurozone-5",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "eurozone"
+      ],
+      "topics": [
+        "dette",
+        "spread"
+      ],
+      "q": "Artus (avril 2020) : que sont les banques centrales pour les États ?",
+      "choices": [
+        "Un contre-pouvoir budgétaire",
+        "Un assureur en dernier ressort",
+        "Un concurrent sur le marché de la dette"
+      ],
+      "answer": 1,
+      "feedback": "Artus (avril 2020) : « assureur en dernier ressort » des gouvernements ; PEPP porté à 1 350 Mds€ le 4 juin.",
+      "source": "cours",
+      "ref": "cours-inflation §4.5"
+    },
+    {
+      "id": "eurozone-6",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "eurozone"
+      ],
+      "topics": [
+        "choc_offre",
+        "penurie"
+      ],
+      "q": "Boyer (juillet 2022) : à quoi tiennent les pénuries ?",
+      "choices": [
+        "À un excès de monnaie des banques centrales",
+        "À une hausse des salaires réels",
+        "À la fragmentation des capacités de production"
+      ],
+      "answer": 2,
+      "feedback": "Boyer (Le Monde, juillet 2022) : nouveau régime ⇒ « innovation et non retour à l'orthodoxie ».",
+      "source": "cours",
+      "ref": "cours-inflation §2.3 [D §1.3.2.1]"
+    },
+    {
+      "id": "eurozone-7",
+      "scope": "level",
+      "theme": "niveau",
+      "levels": [
+        "eurozone"
+      ],
+      "topics": [
+        "choc_offre",
+        "inflation"
+      ],
+      "q": "Couppey-Soubeyran (2022) : pour éviter ces épisodes d'inflation, il faut…",
+      "choices": [
+        "Transformer écologie et énergie",
+        "Relever encore les taux directeurs",
+        "Bloquer les prix de l'énergie"
+      ],
+      "answer": 0,
+      "feedback": "Couppey-Soubeyran (2022) : sans transformation écologique et énergétique, ces épisodes d'inflation reviendront.",
+      "source": "cours",
+      "ref": "cours-inflation §4.5"
+    },
+    {
+      "id": "def-inflation",
+      "scope": "cross",
+      "theme": "definitions",
+      "levels": [
+        "rome",
+        "germany",
+        "france1945",
+        "uk"
+      ],
+      "topics": [
+        "inflation",
+        "hyperinflation"
+      ],
+      "q": "Inflation (Bezbakh, 2019) : de quoi parle-t-on ?",
+      "choices": [
+        "Toute hausse du prix d'un bien",
+        "Hausse cumulative et auto-entretenue des prix",
+        "Une hausse ponctuelle de l'énergie"
+      ],
+      "answer": 1,
+      "feedback": "Bezbakh (2019) : hausse cumulative et auto-entretenue du niveau général des prix ; les hausses sectorielles sont exclues.",
+      "source": "cours",
+      "ref": "cours-inflation §0 [D Intro]"
+    },
+    {
+      "id": "def-desinflation",
+      "scope": "cross",
+      "theme": "definitions",
+      "levels": [
+        "us",
+        "france1983",
+        "japan",
+        "eurozone"
+      ],
+      "topics": [
+        "deflation",
+        "inflation"
+      ],
+      "q": "Les prix montent encore, mais moins vite : c'est…",
+      "choices": [
+        "Une déflation",
+        "Une stagflation",
+        "Une désinflation"
+      ],
+      "answer": 2,
+      "feedback": "Bezbakh (2019) : désinflation = baisse du taux d'inflation ; déflation = baisse générale, auto-entretenue, des prix.",
+      "source": "cours",
+      "ref": "cours-inflation §0 [D Intro]"
+    },
+    {
+      "id": "ipc-panier",
+      "scope": "cross",
+      "theme": "mesure",
+      "levels": [
+        "france1945",
+        "uk",
+        "france1983",
+        "eurozone"
+      ],
+      "topics": [
+        "inflation"
+      ],
+      "q": "L'IPC (indice de Laspeyres) : combien de groupes de produits ?",
+      "choices": [
+        "161",
+        "90",
+        "200 000"
+      ],
+      "answer": 0,
+      "feedback": "Capul & Garnier (2020) : 161 groupes, ≈ 90 % des biens et services consommés, ≈ 200 000 produits.",
+      "source": "cours",
+      "ref": "cours-inflation §1 [D §1]"
+    },
+    {
+      "id": "ipc-substitution",
+      "scope": "cross",
+      "theme": "mesure",
+      "levels": [
+        "uk",
+        "us",
+        "france1983",
+        "eurozone"
+      ],
+      "topics": [
+        "inflation"
+      ],
+      "q": "Biais de substitution : que fait l'IPC (poids fixes) ?",
+      "choices": [
+        "Il sous-estime l'inflation",
+        "Il surestime l'inflation",
+        "Il la mesure exactement"
+      ],
+      "answer": 1,
+      "feedback": "Les ménages remplacent les produits qui renchérissent ; avec des poids fixes (Laspeyres), l'IPC surestime l'inflation.",
+      "source": "cours",
+      "ref": "cours-inflation §1 [D §1]"
+    },
+    {
+      "id": "ipc-qualite",
+      "scope": "cross",
+      "theme": "mesure",
+      "levels": [
+        "france1983",
+        "japan",
+        "eurozone"
+      ],
+      "topics": [
+        "deflation",
+        "inflation"
+      ],
+      "q": "Ordinateur 2× plus performant, 1,5× plus cher : « comme si » le prix…",
+      "choices": [
+        "Montait de 50 %",
+        "Restait stable",
+        "Baissait"
+      ],
+      "answer": 2,
+      "feedback": "Si la hausse de qualité dépasse la hausse de prix, c'est « comme si le prix baissait » : un problème de mesure de l'IPC.",
+      "source": "cours",
+      "ref": "cours-inflation §1 [D §1]"
+    },
+    {
+      "id": "ipc-sousjacente",
+      "scope": "cross",
+      "theme": "mesure",
+      "levels": [
+        "us",
+        "france1983",
+        "eurozone"
+      ],
+      "topics": [
+        "inflation",
+        "choc_offre"
+      ],
+      "q": "L'inflation sous-jacente exclut…",
+      "choices": [
+        "Les prix volatils ou exogènes (énergie, taxes)",
+        "Les produits alimentaires courants",
+        "Les salaires"
+      ],
+      "answer": 0,
+      "feedback": "Inflation sous-jacente : on écarte les prix exogènes ou volatils (taxes, prix réglementés, climat, pétrole).",
+      "source": "cours",
+      "ref": "cours-inflation §1 [D §1]"
+    },
+    {
+      "id": "ipc-percue",
+      "scope": "cross",
+      "theme": "mesure",
+      "levels": [
+        "france1945",
+        "uk",
+        "eurozone"
+      ],
+      "topics": [
+        "inflation",
+        "pop_basse"
+      ],
+      "q": "Que surpondèrent les ménages dans l'inflation perçue ?",
+      "choices": [
+        "Les achats rares et chers",
+        "Les achats fréquents (baguette)",
+        "Les prix des actifs"
+      ],
+      "answer": 1,
+      "feedback": "Inflation perçue ≠ mesurée : les ménages surpondèrent les achats fréquents (baguette) et sous-estiment l'effet qualité.",
+      "source": "cours",
+      "ref": "cours-inflation §1 [D §1]"
+    },
+    {
+      "id": "hist-xvi",
+      "scope": "cross",
+      "theme": "histoire",
+      "levels": [
+        "rome",
+        "germany"
+      ],
+      "topics": [
+        "inflation"
+      ],
+      "q": "XVIe siècle (≈ +400 % en un siècle) : quelle cause Bodin (1568) cite-t-il d'abord ?",
+      "choices": [
+        "Les manipulations monétaires",
+        "La rareté du métal",
+        "L'afflux d'or et d'argent"
+      ],
+      "answer": 2,
+      "feedback": "Bodin (1568) : afflux d'or et d'argent d'abord ; pour Malestroit, les manipulations monétaires. Prix ≈ +400 % de 1500 à 1600.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.1.2] ; §3.2 [D §2.2.1]"
+    },
+    {
+      "id": "hist-xix",
+      "scope": "cross",
+      "theme": "histoire",
+      "levels": [
+        "france1945",
+        "japan"
+      ],
+      "topics": [
+        "deflation"
+      ],
+      "q": "XIXe siècle : quelle tendance des prix (Morineau, Rosier & Dockès) ?",
+      "choices": [
+        "À la baisse (≈ 0,25 %/an en France)",
+        "Hausse rampante (≈ 3 %/an)",
+        "Hyperinflation chronique"
+      ],
+      "answer": 0,
+      "feedback": "Morineau (1974), Rosier & Dockès (1983) : nouvelles techniques et concurrence vive ⇒ baisse tendancielle des prix, ≈ 0,25 %/an.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.2]"
+    },
+    {
+      "id": "hist-kondratiev",
+      "scope": "cross",
+      "theme": "histoire",
+      "levels": [
+        "uk",
+        "japan"
+      ],
+      "topics": [
+        "deflation"
+      ],
+      "q": "Cycle de Kondratiev : que désigne la phase B ?",
+      "choices": [
+        "Une expansion portée par un produit nouveau",
+        "Une dépression (surcapacité, demande freinée)",
+        "Une phase d'hyperinflation"
+      ],
+      "answer": 1,
+      "feedback": "Kondratiev, Schumpeter : A = expansion (produit nouveau), B = dépression ; 2e cycle : B 1873-1896 = Grande Dépression.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.2]"
+    },
+    {
+      "id": "hist-piketty",
+      "scope": "cross",
+      "theme": "histoire",
+      "levels": [
+        "germany",
+        "france1945",
+        "france1983"
+      ],
+      "topics": [
+        "inflation"
+      ],
+      "q": "Piketty (2001) : inflation moyenne française au XXe siècle ?",
+      "choices": [
+        "3 % par an",
+        "20 % par an",
+        "8 % par an (prix × 2 200)"
+      ],
+      "answer": 2,
+      "feedback": "Piketty (2001) : (1 + 0,08)^100 ≈ 2 200 ; la 1re guerre mondiale marque l'entrée dans l'ère de l'inflation moderne.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.3] ; §7 (erratum n°1)"
+    },
+    {
+      "id": "hist-smi",
+      "scope": "cross",
+      "theme": "histoire",
+      "levels": [
+        "germany",
+        "japan"
+      ],
+      "topics": [
+        "deflation"
+      ],
+      "q": "Pourquoi l'étalon-or aggrave-t-il la baisse des prix après 1929 ?",
+      "choices": [
+        "Il interdit les dévaluations compétitives",
+        "Il finance la relance par l'émission",
+        "Il pousse les salaires à la hausse"
+      ],
+      "answer": 0,
+      "feedback": "Eichengreen (2011) : dès 1929, l'étalon-or interdit les dévaluations compétitives ; prix en forte baisse de 1929 à 1934-1935.",
+      "source": "cours",
+      "ref": "cours-inflation §2.1 [D §1.1.3.2]"
+    },
+    {
+      "id": "hist-zimbabwe",
+      "scope": "cross",
+      "theme": "histoire",
+      "levels": [
+        "germany",
+        "rome",
+        "eurozone"
+      ],
+      "topics": [
+        "hyperinflation",
+        "fuite_monnaie"
+      ],
+      "q": "Zimbabwe, années 2000 : jusqu'où grimpe l'inflation ?",
+      "choices": [
+        "Plusieurs centaines de milliers de %",
+        "231 millions de %",
+        "4 000 %"
+      ],
+      "answer": 1,
+      "feedback": "Zimbabwe : jusqu'à 231 millions de % ; Yougoslavie (janv. 1994) : plusieurs centaines de milliers de % (Couppey-Soubeyran).",
+      "source": "cours",
+      "ref": "cours-inflation §4.2"
+    },
+    {
+      "id": "hist-argentine",
+      "scope": "cross",
+      "theme": "histoire",
+      "levels": [
+        "germany",
+        "us",
+        "eurozone"
+      ],
+      "topics": [
+        "inflation",
+        "fuite_monnaie"
+      ],
+      "q": "Argentine (inflation > 100 %) : que font les ménages ?",
+      "choices": [
+        "Ils épargnent davantage en pesos",
+        "Ils diffèrent leurs achats de biens",
+        "Ils convertissent leurs pesos en dollars"
+      ],
+      "answer": 2,
+      "feedback": "Argentine : la conversion pesos → dollars aggrave la dépréciation ; l'État achète du peso mais manque de dollars.",
+      "source": "cours",
+      "ref": "cours-inflation §0 [D Intro]"
+    },
+    {
+      "id": "orig-marczewski",
+      "scope": "cross",
+      "theme": "origines",
+      "levels": [
+        "france1945",
+        "uk"
+      ],
+      "topics": [
+        "inflation",
+        "spirale"
+      ],
+      "q": "Marczewski (1977) : pourquoi l'investissement nourrit-il l'inflation ?",
+      "choices": [
+        "La demande monte avant l'offre",
+        "Il fait baisser les profits",
+        "Il réduit les salaires"
+      ],
+      "answer": 0,
+      "feedback": "Marczewski (1977) : « dépenses à effets productifs différés » ; le canal salaire-consommation explique ≈ la moitié de l'écart.",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.1.2]"
+    },
+    {
+      "id": "orig-kaldor",
+      "scope": "cross",
+      "theme": "origines",
+      "levels": [
+        "uk",
+        "france1945",
+        "france1983"
+      ],
+      "topics": [
+        "spirale"
+      ],
+      "q": "Pour Kaldor et Kalecki, la spirale prix-salaires traduit…",
+      "choices": [
+        "Un excès de monnaie",
+        "Une lutte pour le partage de la valeur ajoutée",
+        "Une pénurie de métaux précieux"
+      ],
+      "answer": 1,
+      "feedback": "Kaldor, Kalecki (post-keynésiens) : spirale prix-salaires = lutte pour le partage de la valeur ajoutée.",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.2]"
+    },
+    {
+      "id": "orig-baumol",
+      "scope": "cross",
+      "theme": "origines",
+      "levels": [
+        "uk",
+        "eurozone",
+        "japan"
+      ],
+      "topics": [
+        "inflation"
+      ],
+      "q": "Baumol (1967) : pourquoi les coûts du secteur archaïque montent-ils ?",
+      "choices": [
+        "Sa productivité explose",
+        "Il importe plus de matières premières",
+        "Ses salaires suivent le secteur progressif"
+      ],
+      "answer": 2,
+      "feedback": "Baumol (1967) : deux secteurs ; rémunérations alignées sur le progressif ⇒ earning gap, « maladie des coûts croissants ».",
+      "source": "cours",
+      "ref": "cours-inflation §3.1 [D §2.1.2]"
+    },
+    {
+      "id": "orig-hume-say",
+      "scope": "cross",
+      "theme": "origines",
+      "levels": [
+        "rome",
+        "germany"
+      ],
+      "topics": [
+        "inflation",
+        "fuite_monnaie"
+      ],
+      "q": "Hume ; Say (1803) : quelle est la nature de la monnaie ?",
+      "choices": [
+        "Neutre : un « voile »",
+        "Moteur de la production réelle",
+        "Source de hausse durable du PIB"
+      ],
+      "answer": 0,
+      "feedback": "Hume : si M double pendant la nuit, les prix doublent le lendemain. Say (1803) : la monnaie est un « voile ».",
+      "source": "cours",
+      "ref": "cours-inflation §3.2 [D §2.2.1]"
+    },
+    {
+      "id": "orig-fisher",
+      "scope": "cross",
+      "theme": "origines",
+      "levels": [
+        "germany",
+        "rome",
+        "france1945"
+      ],
+      "topics": [
+        "hyperinflation",
+        "fuite_monnaie"
+      ],
+      "q": "Théorie quantitative (Fisher, 1911) : quelle équation ?",
+      "choices": [
+        "M = k·P·Y",
+        "M·V = P·T",
+        "1 + r = (1 + i)/(1 + π)"
+      ],
+      "answer": 1,
+      "feedback": "Fisher (1911) : M·V = P·T. Marshall (1924) : M = k·P·Y. Théorie si V constante et monnaie neutre sur T.",
+      "source": "cours",
+      "ref": "cours-inflation §3.2 [D §2.2.1]"
+    },
+    {
+      "id": "orig-friedman",
+      "scope": "cross",
+      "theme": "origines",
+      "levels": [
+        "us",
+        "germany",
+        "france1983"
+      ],
+      "topics": [
+        "inflation"
+      ],
+      "q": "Friedman (1976) : qui profite de l'« impôt d'inflation » ?",
+      "choices": [
+        "Les rentiers",
+        "Les salariés",
+        "L'État (tranches non indexées, dette allégée)"
+      ],
+      "answer": 2,
+      "feedback": "Friedman (1976) : l'inflation est monétaire, responsabilité de l'État ; impôt d'inflation = tranches non indexées, dette allégée.",
+      "source": "cours",
+      "ref": "cours-inflation §3.2 [D §2.2.1]"
+    },
+    {
+      "id": "orig-kydland",
+      "scope": "cross",
+      "theme": "origines",
+      "levels": [
+        "us",
+        "uk",
+        "eurozone"
+      ],
+      "topics": [
+        "inflation"
+      ],
+      "q": "Kydland & Prescott (1977) préfèrent…",
+      "choices": [
+        "Une règle plutôt que la discrétion",
+        "La discrétion plutôt qu'une règle",
+        "Le blocage des prix"
+      ],
+      "answer": 0,
+      "feedback": "Kydland & Prescott (1977) : règle plutôt que discrétion pour la banque centrale (dans le prolongement de Friedman, 1976).",
+      "source": "cours",
+      "ref": "cours-inflation §3.2 [D §2.2.1]"
+    },
+    {
+      "id": "reg-concurrentielle",
+      "scope": "cross",
+      "theme": "regulation",
+      "levels": [
+        "uk",
+        "france1945",
+        "japan"
+      ],
+      "topics": [
+        "deflation",
+        "inflation"
+      ],
+      "q": "Régulation concurrentielle (XIXe, Boyer & Mistral) : les prix…",
+      "choices": [
+        "Montent en permanence (inflation rampante)",
+        "Varient avec la production (déflations « logiques »)",
+        "Sont fixés par l'État"
+      ],
+      "answer": 1,
+      "feedback": "Boyer & Mistral (1978) : prix ↑ en phase ascendante, déflation en phase descendante (faillites, salaires ↓), puis reprise.",
+      "source": "cours",
+      "ref": "cours-inflation §3.3"
+    },
+    {
+      "id": "reg-monopoliste",
+      "scope": "cross",
+      "theme": "regulation",
+      "levels": [
+        "uk",
+        "france1983",
+        "us"
+      ],
+      "topics": [
+        "spirale",
+        "inflation"
+      ],
+      "q": "Régulation « monopoliste » (Boyer & Mistral) : que désigne-t-elle ?",
+      "choices": [
+        "La domination de quelques grands monopoles",
+        "Une économie sans concurrence",
+        "Un compromis salarial fordiste"
+      ],
+      "answer": 2,
+      "feedback": "Boyer & Mistral (1978) : « monopoliste » ≠ grands monopoles ; salaires décorrélés de la production ⇒ inflation rampante.",
+      "source": "cours",
+      "ref": "cours-inflation §3.3"
+    },
+    {
+      "id": "reg-fin",
+      "scope": "cross",
+      "theme": "regulation",
+      "levels": [
+        "france1983",
+        "japan",
+        "eurozone"
+      ],
+      "topics": [
+        "deflation",
+        "inflation"
+      ],
+      "q": "Grande modération : quel facteur Rogoff (2003) avance-t-il ?",
+      "choices": [
+        "Convergence mondiale des prix et du coût du travail",
+        "Le retour du pouvoir syndical",
+        "La hausse des salaires réels"
+      ],
+      "answer": 0,
+      "feedback": "Rogoff (2003) : entrée des économies asiatiques ; lois Hartz (2003/04) : « déflation salariale » ; Aglietta (2016) : finance.",
+      "source": "cours",
+      "ref": "cours-inflation §3.3"
+    },
+    {
+      "id": "eff-rentiers",
+      "scope": "cross",
+      "theme": "effets",
+      "levels": [
+        "france1945",
+        "germany",
+        "uk",
+        "eurozone"
+      ],
+      "topics": [
+        "inflation",
+        "dette"
+      ],
+      "q": "Keynes (1936, chap. 24) : qui perd avec l'inflation ?",
+      "choices": [
+        "Les débiteurs",
+        "Les créanciers, en particulier le rentier",
+        "Les entreprises endettées"
+      ],
+      "answer": 1,
+      "feedback": "Keynes (1936) : l'inflation redistribue des créanciers vers les débiteurs : « euthanasie du rentier » ; elle stimule l'investissement.",
+      "source": "cours",
+      "ref": "cours-inflation §4.1"
+    },
+    {
+      "id": "eff-fisher-taux",
+      "scope": "cross",
+      "theme": "effets",
+      "levels": [
+        "us",
+        "japan",
+        "eurozone",
+        "france1983"
+      ],
+      "topics": [
+        "deflation",
+        "dette"
+      ],
+      "q": "Équation de Fisher du taux réel : laquelle ?",
+      "choices": [
+        "1 + r = (1 + i)·(1 + π)",
+        "r ≈ i + π",
+        "1 + r = (1 + i)/(1 + π), soit r ≈ i − π"
+      ],
+      "answer": 2,
+      "feedback": "Fisher : 1 + r = (1 + i)/(1 + π) ⇒ r ≈ i − π (approximation) ; plus l'inflation baisse, plus le taux réel monte.",
+      "source": "cours",
+      "ref": "cours-inflation §4.1"
+    },
+    {
+      "id": "eff-pigou",
+      "scope": "cross",
+      "theme": "effets",
+      "levels": [
+        "us",
+        "germany",
+        "france1983"
+      ],
+      "topics": [
+        "inflation"
+      ],
+      "q": "Effet d'encaisses réelles (Pigou, Patinkin) : l'inflation…",
+      "choices": [
+        "Réduit M/P, donc la demande de biens",
+        "Augmente la demande de biens",
+        "Est sans effet (neutralité)"
+      ],
+      "answer": 0,
+      "feedback": "Pigou (1941), Patinkin (1948) : M^d/P baisse ⇒ épargne ↑ ⇒ demande de biens ↓ ; contredit la neutralité de la monnaie.",
+      "source": "cours",
+      "ref": "cours-inflation §4.2"
+    },
+    {
+      "id": "eff-barre",
+      "scope": "cross",
+      "theme": "effets",
+      "levels": [
+        "france1983",
+        "uk"
+      ],
+      "topics": [
+        "inflation",
+        "penurie"
+      ],
+      "q": "Plans Barre (1976-1978) : quelle mesure phare ?",
+      "choices": [
+        "Indexation généralisée des salaires",
+        "Blocage des prix (T4 1976) et rigueur",
+        "Création monétaire accélérée"
+      ],
+      "answer": 1,
+      "feedback": "Plans Barre (1976-1978) : blocage des prix, gel des tarifs publics, M +12,5 % en 1977 contre +16 % en 1976.",
+      "source": "cours",
+      "ref": "cours-inflation §2.3 [D §1.3]"
+    },
+    {
+      "id": "eff-schmidt",
+      "scope": "cross",
+      "theme": "effets",
+      "levels": [
+        "france1983"
+      ],
+      "topics": [
+        "solde",
+        "boomerang"
+      ],
+      "q": "Quelle formule d'Helmut Schmidt le cours cite-t-il ?",
+      "choices": [
+        "Salaires d'aujourd'hui = demande de demain",
+        "Monnaie d'aujourd'hui = inflation de demain",
+        "Profits d'aujourd'hui = investissements de demain"
+      ],
+      "answer": 2,
+      "feedback": "Helmut Schmidt (formule citée en cours, non vérifiée) : profits d'aujourd'hui, investissements de demain, emplois d'après-demain.",
+      "source": "cours",
+      "ref": "cours-inflation §4.3"
+    },
+    {
+      "id": "eff-obligations",
+      "scope": "cross",
+      "theme": "effets",
+      "levels": [
+        "japan",
+        "eurozone",
+        "us"
+      ],
+      "topics": [
+        "trappe"
+      ],
+      "q": "Obligation 100 € à 5 % (valeur 105 €), taux à 10 % : prix de revente ?",
+      "choices": [
+        "95,46 €",
+        "105 €",
+        "100 €"
+      ],
+      "answer": 0,
+      "feedback": "Keynes (1936) : 95,46 × 1,1 = 105 ; on anticipe la hausse des taux, on préfère la liquidité (trappe).",
+      "source": "cours",
+      "ref": "cours-inflation §4.4 [D §3.2.3.1]"
+    },
+    {
+      "id": "eff-epargne",
+      "scope": "cross",
+      "theme": "effets",
+      "levels": [
+        "eurozone",
+        "japan"
+      ],
+      "topics": [
+        "deflation",
+        "dette"
+      ],
+      "q": "Pandémie : quel excédent d'épargne de précaution (Artus) ?",
+      "choices": [
+        "47,5 Mds€",
+        "157 Mds€",
+        "672,5 Mds€"
+      ],
+      "answer": 1,
+      "feedback": "Blanchard (avril 2020), Artus : risque déflationniste écarté ; excédent d'épargne de 157 Mds€ pendant la pandémie.",
+      "source": "cours",
+      "ref": "cours-inflation §4.5"
+    },
+    {
+      "id": "eff-ira",
+      "scope": "cross",
+      "theme": "effets",
+      "levels": [
+        "eurozone",
+        "france1983"
+      ],
+      "topics": [
+        "inflation",
+        "solde"
+      ],
+      "q": "IRA (Inflation Reduction Act) américain : quel montant ?",
+      "choices": [
+        "100 Mds€",
+        "1 350 Mds€",
+        "430 Mds$"
+      ],
+      "answer": 2,
+      "feedback": "IRA : 430 Mds$ (transition énergétique, santé) ; crédits d'impôt réservés aux entreprises américaines ⇒ protectionnisme.",
+      "source": "cours",
+      "ref": "cours-inflation §4.5"
+    },
+    {
+      "id": "eff-summers",
+      "scope": "cross",
+      "theme": "effets",
+      "levels": [
+        "uk",
+        "us",
+        "eurozone",
+        "japan"
+      ],
+      "topics": [
+        "chomage",
+        "inflation"
+      ],
+      "q": "Courbe de Phillips aplatie : à quel chômage l'alerte (E. Combe) ?",
+      "choices": [
+        "Sous 4 %",
+        "Sous 5 %",
+        "Sous 2 %"
+      ],
+      "answer": 0,
+      "feedback": "Summers (1991) : faut-il se passer de la courbe de Phillips ? Aplatie : cote d'alerte sous 4 % et non plus 5 % (E. Combe).",
+      "source": "cours",
+      "ref": "cours-phillips §3.1"
+    }
+  ]
+}

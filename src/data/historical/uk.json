@@ -1,0 +1,56 @@
+{
+  "level": "uk",
+  "title": "Royaume-Uni, 1953-1968",
+  "source_files": [
+    "docs/cours-inflation.md",
+    "docs/cours-phillips.md"
+  ],
+  "points": [
+    {
+      "date": "1953/1959",
+      "label": "Inflation moyenne (OCDE)",
+      "value": 0.034,
+      "unit": "par an",
+      "source": "cours",
+      "ref": "cours-inflation §2.2 (tableau OCDE)"
+    },
+    {
+      "date": "1960/1968",
+      "label": "Inflation moyenne (OCDE)",
+      "value": 0.037,
+      "unit": "par an",
+      "source": "cours",
+      "ref": "cours-inflation §2.2 (tableau OCDE)"
+    },
+    {
+      "date": "1960/1968",
+      "label": "Inflation moyenne, ensemble OCDE",
+      "value": 0.031,
+      "unit": "par an",
+      "source": "cours",
+      "ref": "cours-inflation §2.2 (tableau OCDE)"
+    },
+    {
+      "date": null,
+      "label": "Exemple du cours : ẇ = 2,6 % ↔ u = 3,5 % (= productivité ⇒ pas d'inflation)",
+      "value": {
+        "wageGrowth": 0.026,
+        "u": 0.035
+      },
+      "unit": "fraction",
+      "source": "cours",
+      "ref": "cours-phillips §1.2"
+    },
+    {
+      "date": null,
+      "label": "Courbe originale : salaires stables vers 5-6 % de chômage",
+      "value": {
+        "uMin": 0.05,
+        "uMax": 0.06
+      },
+      "unit": "fraction",
+      "source": "graphique",
+      "ref": "cours-phillips §1.1 (illustration 1)"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "_comment": "Puces de rebirth (3 max par niveau) : faits ✅ des synthèses docs/, jamais de chiffre ⚙️. Chaque puce alimente le Carnet de copie.",
+  "levels": {
+    "rome": {
+      "blurb": "Bloquer les prix ?",
+      "bullets": [
+        { "text": "Dioclétien · 301 : édit du maximum, peine de mort pour les hausses abusives", "source": "cours", "ref": "cours-inflation §2.1 [D §1.1.1.1]" },
+        { "text": "Constantin · 306-337 : réforme monétaire, nouvelles espèces or et argent", "source": "cours", "ref": "cours-inflation §2.1 [D §1.1.1.1]" },
+        { "text": "Vranceanu & Guyot · 2021 : bloquer les prix, « fausse bonne idée » (pénuries)", "source": "cours", "ref": "cours-inflation §4.5" }
+      ]
+    },
+    "germany": {
+      "blurb": "Casser la fuite devant la monnaie",
+      "bullets": [
+        { "text": "Réparations : 80 % des revenus de l'État (Bresciani-Turroni, 1937)", "source": "cours", "ref": "cours-inflation §2.1 [D §1.1.3]" },
+        { "text": "Nov. 1923 : 1 $ = 4 200 milliards de marks (60 en 1921, 4,2 en 1914)", "source": "cours", "ref": "cours-inflation §2.1 [D §3.1.2.4]" },
+        { "text": "Dawes, Rentenmark « gagé fictivement », puis Reichsmark-or en août 1924", "source": "cours", "ref": "cours-inflation §2.1 [D §1.1.3]" }
+      ]
+    },
+    "france1945": {
+      "blurb": "Combler l'écart de Keynes",
+      "bullets": [
+        { "text": "Keynes · 1936 : D − O = 3 900 − 3 250 = 650, soit Δp = +20 %", "source": "cours", "ref": "cours-inflation §3.1 [D §2.1.1.2]" },
+        { "text": "Ajustement par les quantités : si la monnaie ajuste D à O, les prix n'augmentent pas", "source": "cours", "ref": "cours-inflation §3.1 [D §2.1.1.2]" },
+        { "text": "Marczewski · 1977 : le canal salaire-consommation explique pratiquement la moitié de l'écart", "source": "cours", "ref": "cours-inflation §3.1" }
+      ]
+    },
+    "uk": {
+      "blurb": "Tenir l'arbitrage de Phillips",
+      "bullets": [
+        { "text": "Phillips · 1958 : lien inverse chômage/salaires nominaux, R.-U. 1861-1957", "source": "cours", "ref": "cours-phillips §1.1" },
+        { "text": "Samuelson & Solow, Lipsey · 1960 : chômage-inflation corrigé de la productivité (NAIRU)", "source": "cours", "ref": "cours-phillips §1.2" },
+        { "text": "OCDE : inflation R.-U. 3,4 % (1953-59) et 3,7 % (1960-68)", "source": "cours", "ref": "cours-inflation §2.2" }
+      ]
+    },
+    "us": {
+      "blurb": "Casser les anticipations",
+      "bullets": [
+        { "text": "Volcker · 1979 : l'inflation est monétaire ; but : agir sur les anticipations", "source": "cours", "ref": "cours-inflation §4.3 [D §3.1.3.3]" },
+        { "text": "Inflation 14,3 % (T1 1980) → 3,3 % (T4 1983), soit −11 points ; récession 1982-83", "source": "cours", "ref": "cours-inflation §4.3 [D §3.1.3.3]" },
+        { "text": "d'Arvisenet · 2014 : ratio de sacrifice 1,14 (production) et 0,71 (chômage)", "source": "cours", "ref": "cours-inflation §4.3 [D §3.1.3.3]" }
+      ]
+    },
+    "france1983": {
+      "blurb": "Désinflation compétitive",
+      "bullets": [
+        { "text": "Mauroy · 1983 : SME ⇒ pas de dévaluation externe, dévaluation interne en 4 étapes", "source": "cours", "ref": "cours-inflation §4.3 [D §3.1.3.3]" },
+        { "text": "Inflation 13,5 % (1980) → 5 % (1985) ; moins de 3 % depuis 1986", "source": "cours", "ref": "cours-inflation §4.3 ; §2.3" },
+        { "text": "Effet boomerang : dette des entreprises en hausse ; solde commercial excédentaire en 1993", "source": "cours", "ref": "cours-inflation §4.3 [D §3.1.3.3]" }
+      ]
+    },
+    "japan": {
+      "blurb": "Sortir de la trappe",
+      "bullets": [
+        { "text": "Nikkei −60 % (1991-93) ; taux 0,5 % (1995), 0 % (1999)", "source": "cours", "ref": "cours-inflation §4.4" },
+        { "text": "Prix en baisse 7 années (1998-2004) ; −18 % cumulés (1997-2012)", "source": "cours", "ref": "cours-inflation §4.4" },
+        { "text": "Abenomics · 2012 : échec, les anticipations d'inflation ne changent pas ; 2016 : −0,1 %", "source": "cours", "ref": "cours-inflation §4.4 ; errata n°2" }
+      ]
+    },
+    "eurozone": {
+      "blurb": "Choc d'offre, spreads",
+      "bullets": [
+        { "text": "FMI · 2014 : lowflation, inflation systématiquement sous la cible, sans déflation", "source": "cours", "ref": "cours-inflation §2.3 [D §1.3]" },
+        { "text": "Zone € 3 % (août 2021) ; États-Unis : record 9,1 % (juin 2022)", "source": "cours", "ref": "cours-inflation §2.3 ; §4.5" },
+        { "text": "Dilemme BCE : monter les taux accroît les écarts de taux entre pays", "source": "cours", "ref": "cours-inflation §4.5 [D §3.3.3.2]" }
+      ]
+    }
+  }
+}
